@@ -1,0 +1,9 @@
+figure {
+	margin: 0;
+}
+
+.swiper-button {
+	&::after {
+		content: none;
+	}
+}

@@ -1,0 +1,28 @@
+.image--cover {
+	& .image__img {
+		object-fit: cover;
+	}
+}
+
+.image--cover,
+.image--contain {
+	position: relative;
+
+	& .image__img {
+		@mixin abs-full;
+	}
+}
+
+.image--contain {
+	& .image__img {
+		object-fit: contain;
+	}
+}
+
+.image--default {
+	& .image__img {
+		position: static;
+		max-width: 100%;
+		height: auto;
+	}
+}
