@@ -5,6 +5,7 @@ const StyleLintPlugin = require('stylelint-webpack-plugin');
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
 const postcssMixins = require('postcss-mixins');
 const postcssPresetEnv = require('postcss-preset-env');
+const sass = require('sass');
 const devMode = process.env.NODE_ENV !== 'production';
 
 module.exports = {
@@ -60,6 +61,14 @@ module.exports = {
 					},
 					{
 						loader: 'sass-loader',
+						options: {
+							implementation: sass,
+							api: 'modern',
+							sassOptions: {
+								quietDeps: true,
+								silenceDeprecations: ['import', 'legacy-js-api', 'global-builtin', 'color-functions'],
+							},
+						},
 					},
 				],
 			},
