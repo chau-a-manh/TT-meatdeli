@@ -16,6 +16,7 @@ include_once get_theme_file_path('inc/helpers/queries.php');
 include_once get_theme_file_path('inc/helpers/formatting.php');
 include_once get_theme_file_path('inc/helpers/template-tags.php');
 include_once get_theme_file_path('inc/helpers/debug.php');
+include_once get_theme_file_path('inc/helpers/navigation.php');
 
 class Theme_Init
 {
@@ -52,9 +53,9 @@ class Theme_Init
 		// Disable emoji
 		add_action('init', [$this, 'disable_emojis']);
 
-		add_filter('wp_nav_menu_args', [$this, 'filter_nav_menu_args']);
-		add_filter('wp_nav_menu_objects', [$this, 'log_nav_menu_objects'], 10, 2);
-		add_filter('wp_nav_menu_items', [$this, 'insert_logo_into_menu'], 10, 2);
+		//add_filter('wp_nav_menu_args', [$this, 'filter_nav_menu_args']);
+		//add_filter('wp_nav_menu_objects', [$this, 'log_nav_menu_objects'], 10, 2);
+		//add_filter('wp_nav_menu_items', [$this, 'insert_logo_into_menu'], 10, 2);
 
 		add_filter('manage_posts_columns', [$this, 'register_admin_column_acf_field'], 10, 1);
 		add_action('manage_posts_custom_column', [$this, 'display_admin_column_acf_field'], 10, 2);
@@ -119,7 +120,9 @@ class Theme_Init
 		add_theme_support('automatic-feed-links');
 
 		register_nav_menus([
-			'primary-menu' => __('Primary Menu', 'meatdeli')
+			'primary-menu' => __('Primary Menu', 'meatdeli'),
+			'secondary-menu' => __('Secondary Menu', 'meatdeli'),
+			'mobile-menu' => __('Mobile Menu', 'meatdeli'),
 		]);
 
 		add_filter('use_block_editor_for_post', '__return_false');
