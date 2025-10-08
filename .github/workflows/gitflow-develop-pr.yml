@@ -1,0 +1,49 @@
+name: Pull Request Deploy
+on:
+  push:
+    branches:
+      - develop
+
+defaults:
+  run:
+    working-directory: wp-content/themes/meatdeli/
+
+jobs:
+  create_pull_request:
+    name: Create new PR
+    runs-on: ubuntu-latest
+    steps:
+      - name: pull-request-action
+        uses: vsoch/pull-request-action@master
+        env:
+          GITHUB_TOKEN: ${{ secrets.PAT }}
+          PULL_REQUEST_BRANCH: "master"
+  deploy_assets:
+    name: Deploy Assets
+    runs-on: ubuntu-latest
+    env:
+      CI_COMMIT_MESSAGE: Process styles and scripts [skip ci]
+      CI_COMMIT_AUTHOR: CODE TOT JSC
+      CI_COMMIT_EMAIL: dev@codetot.com
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          token: ${{ secrets.PAT }}
+      - name: Use Node.js 14.19 to run build assets
+        uses: actions/setup-node@v3
+        with:
+          node-version: "14.19"
+          cache: "npm"
+          cache-dependency-path: wp-content/themes/meatdeli/package-lock.json
+      - name: Install dependencies
+        run: npm install
+      - name: Build assets and commit changes
+        run: |
+          npm run build
+          git config user.name "${{ env.CI_COMMIT_AUTHOR }}"
+          git config user.email "${{ env.CI_COMMIT_EMAIL }}"
+          git add -A
+          if ! git diff-index --quiet HEAD; then
+            git commit -am "${{ env.CI_COMMIT_MESSAGE }}"
+            git push
+          fi

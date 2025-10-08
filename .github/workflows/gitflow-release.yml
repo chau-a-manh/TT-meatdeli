@@ -1,0 +1,16 @@
+name: Release
+on:
+  push:
+    branches:
+      - production-temp
+
+jobs:
+  create_pull_request:
+    name: Create PR to production
+    runs-on: ubuntu-latest
+    steps:
+      - name: pull-request-action
+        uses: vsoch/pull-request-action@master
+        env:
+          GITHUB_TOKEN: ${{ secrets.PAT }}
+          PULL_REQUEST_BRANCH: "production"

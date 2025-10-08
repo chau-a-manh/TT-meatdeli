@@ -1,0 +1,41 @@
+name: Pull Request Test
+on:
+  push:
+    branches:
+      - "bugfix/**"
+      - "feature/**"
+
+defaults:
+  run:
+    working-directory: wp-content/themes/meatdeli/
+
+jobs:
+  create_pull_request:
+    name: Create new PR
+    runs-on: ubuntu-latest
+    steps:
+      - name: pull-request-action
+        uses: vsoch/pull-request-action@master
+        env:
+          GITHUB_TOKEN: ${{ secrets.PAT }}
+          PULL_REQUEST_BRANCH: "develop"
+  test_assets:
+    name: Test Assets
+    runs-on: ubuntu-latest
+    env:
+      CI_COMMIT_MESSAGE: Process styles and scripts [skip ci]
+      CI_COMMIT_AUTHOR: CODE TOT JSC
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          token: ${{ secrets.PAT }}
+      - name: Use Node.js 14.19 to run build assets
+        uses: actions/setup-node@v3
+        with:
+          node-version: "14.19"
+          cache: "npm"
+          cache-dependency-path: wp-content/themes/meatdeli/package-lock.json
+      - name: Install dependencies
+        run: npm install
+      - name: Test Assets
+        run: npm run test

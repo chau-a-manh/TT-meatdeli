@@ -1,0 +1,37 @@
+name: Pre-Release
+on:
+  push:
+    branches:
+      - master
+      - devops/**
+
+defaults:
+ run:
+  working-directory: wp-content/themes/meatdeli/
+
+jobs:
+  prune_assets:
+    name: Prune Assets
+    runs-on: ubuntu-latest
+    env: 
+      CI_COMMIT_MESSAGE: Release new package
+      CI_COMMIT_AUTHOR: CODE TOT JSC
+      CI_COMMIT_EMAIL: dev@codetot.com
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          token: ${{ secrets.PAT }}
+      - name: Remove source and commit changes
+        run: |
+          rm -rf assets/js/*.js.LICENSE.txt
+          rm -rf src/
+          rm -rf postcss.config.js webpack.config.js
+          rm -rf package*.json
+          rm -rf .babelrc .browserslistrc .editorconfig .eslintrc.js .prettierignore .stylelintrc .gitignore phpcs.xml.dist
+          git config user.name "${{ env.CI_COMMIT_AUTHOR }}"
+          git config user.email "${{ env.CI_COMMIT_EMAIL }}"
+          git add -A
+          if ! git diff-index --quiet HEAD; then
+            git commit -am "${{ env.CI_COMMIT_MESSAGE }}"
+            git push origin HEAD:production-temp --force
+          fi
