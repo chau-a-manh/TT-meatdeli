@@ -122,6 +122,7 @@ class Theme_Init
 		register_nav_menus([
 			'primary-menu' => __('Primary Menu', 'meatdeli'),
 			'secondary-menu' => __('Secondary Menu', 'meatdeli'),
+      'mobile-menu' => __('Mobile Menu', 'meatdeli'),
       'shop-menu' => __('Shop Menu', 'meatdeli'),
 		]);
 

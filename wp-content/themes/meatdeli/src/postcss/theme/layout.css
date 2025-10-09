@@ -1,0 +1,11 @@
+.container {
+	max-width: 100% !important;
+	padding-left: 10px;
+	padding-right: 10px;
+
+	@media (--xxl) {
+		padding-left: 15px;
+		padding-right: 15px;
+		max-width: 1230px !important;
+	}
+}
