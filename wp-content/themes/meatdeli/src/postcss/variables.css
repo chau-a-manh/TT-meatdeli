@@ -1,6 +1,6 @@
 :root {
     --color-white: #ffffff;
-	--color-red: #e21d2a;
+	  --color-red: #e21d2a;
     --color-black: #000000;
     --color-primary: #d32f2f;
     --color-secondary: #1976d2;
@@ -9,6 +9,7 @@
     --color-info: #0288d1;
     --color-light: #f5f5f5;
     --color-dark: #212121;
+    --color-gray: #ebebeb;
 }
 
 @custom-media --max-mobile (max-width: 575px);

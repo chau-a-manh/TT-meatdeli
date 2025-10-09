@@ -57,8 +57,8 @@ class Theme_Init
 		//add_filter('wp_nav_menu_objects', [$this, 'log_nav_menu_objects'], 10, 2);
 		//add_filter('wp_nav_menu_items', [$this, 'insert_logo_into_menu'], 10, 2);
 
-		add_filter('manage_posts_columns', [$this, 'register_admin_column_acf_field'], 10, 1);
-		add_action('manage_posts_custom_column', [$this, 'display_admin_column_acf_field'], 10, 2);
+		// add_filter('manage_posts_columns', [$this, 'register_admin_column_acf_field'], 10, 1);
+		// add_action('manage_posts_custom_column', [$this, 'display_admin_column_acf_field'], 10, 2);
 	}
 
 	function preconnect_google_fonts()
@@ -107,7 +107,7 @@ class Theme_Init
 
 		add_theme_support('title-tag');
 		add_theme_support('post-thumbnails');
-		add_theme_support('custom-logo');
+		//add_theme_support('custom-logo');
 
 		add_theme_support('html5', [
 			'search-form',
@@ -122,7 +122,7 @@ class Theme_Init
 		register_nav_menus([
 			'primary-menu' => __('Primary Menu', 'meatdeli'),
 			'secondary-menu' => __('Secondary Menu', 'meatdeli'),
-			'mobile-menu' => __('Mobile Menu', 'meatdeli'),
+      'shop-menu' => __('Shop Menu', 'meatdeli'),
 		]);
 
 		add_filter('use_block_editor_for_post', '__return_false');
@@ -149,6 +149,8 @@ class Theme_Init
 
 		add_filter('emoji_svg_url', '__return_false');
 	}
+
+
 }
 
 new Theme_Init();
