@@ -534,7 +534,7 @@ export {
 	onPassive,
 	onFocus,
 	onBlur,
-	loadScript,
+	//loadScript,
 	loadNoscriptContent,
 	matches,
 	prepend,

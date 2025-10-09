@@ -1,0 +1,15 @@
+.bg-red {
+	background-color: var(--color-red);
+}
+
+.bg-gray {
+	background-color: var(--color-gray);
+}
+
+.text-red {
+	color: var(--color-red);
+}
+
+.text-black {
+	color: var(--color-black);
+}
