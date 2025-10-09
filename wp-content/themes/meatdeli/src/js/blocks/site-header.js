@@ -4,7 +4,6 @@ export default (el) => {
     const headerTopEl = select('.js-site-header-top', el)
     const toggleNavMobile = select('.js-toggle-nav-mobile', el)
     const navMobile = select('.js-site-header-nav-mobile', el)
-   
 
     let lastScroll = 0
     let headerTopHeight = headerTopEl ? headerTopEl.offsetHeight : 0
@@ -33,6 +32,12 @@ export default (el) => {
         if (headerTopEl && window.pageYOffset <= 5) {
             headerTopHeight = headerTopEl.scrollHeight
             headerTopEl.style.height = headerTopHeight + 'px'
+        }
+
+        if (toggleNavMobile && navMobile) {
+          removeClass('is-active', toggleNavMobile)
+          removeClass('is-active', navMobile)
+          removeClass('is-active-nav-mobile', el)
         }
     })
 
@@ -64,8 +69,7 @@ export default (el) => {
             e.preventDefault()
             toggleClass('is-active', toggleNavMobile)
             toggleClass('is-active', navMobile)
-             toggleClass('is-active-nav-mobile', el)
-            document.body.classList.toggle('nav-mobile-open') // optional: prevent scroll
+            toggleClass('is-active-nav-mobile', el)
         })
     }
 }
