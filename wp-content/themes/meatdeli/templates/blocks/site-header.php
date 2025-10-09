@@ -6,7 +6,7 @@ $data = wp_parse_args($args, [
   'button' => get_field('header_button', 'option'),
   'hotline' => get_field('hotline', 'option'),
   'hotline_label' => get_field('hotline_label', 'option'),
-  'header_button_image'=> get_field('header_button_image', 'option'),
+  'header_button_image' => get_field('header_button_image', 'option'),
 ]);
 
 $class = 'fixed-top site-header';
@@ -15,6 +15,7 @@ $class .= !empty($data['class']) ? esc_attr(' ' . $data['class']) : '';
 $custom_logo_id = $data['logo'];
 $primary_navigation = get_theme_menu('primary-menu');
 $secondary_navigation = get_theme_menu('secondary-menu');
+$mobile_navigation = get_theme_menu('mobile-menu');
 $hotline = '';
 $hotline_url = '';
 if (!empty($data['hotline'])) {
@@ -145,15 +146,20 @@ $switcher_languages = ob_get_clean();
         </div>
       </div>
     </div>
-    <?php if (!empty($primary_navigation) || !empty($secondary_navigation)): ?>
+    <?php if (!empty($mobile_navigation) || !empty($primary_navigation) || !empty($secondary_navigation)): ?>
       <div class="position-absolute bg-white top-100 w-100 left-0 site-header__nav-mobile js-site-header-nav-mobile">
-        <ul class="d-flex p-1 flex-column gap-1 text-center list-unstyled site-header__mobile-navigation">
-          <?php if (!empty($primary_navigation)) {
-            echo $primary_navigation;
-          } ?>
-          <?php if (!empty($secondary_navigation)) {
-            echo $secondary_navigation;
-          } ?>
+        <ul class="d-flex p-1 flex-column mb-0 gap-1 text-center list-unstyled site-header__mobile-navigation">
+          <?php if (!empty($mobile_navigation)) {
+            echo $mobile_navigation;
+          } else {
+            if (!empty($primary_navigation)) {
+              echo $primary_navigation;
+            }
+            if (!empty($secondary_navigation)) {
+              echo $secondary_navigation;
+            }
+          }
+          ?>
         </ul>
         <?php if (!empty($hotline)): ?>
           <div class="ms-auto px-1 border-top site-header__mobile-hotline">
@@ -166,8 +172,9 @@ $switcher_languages = ob_get_clean();
           </div>
         <?php endif;
         if (!empty($button) && !empty($button['button_text']) && !empty($button['button_url'])): ?>
-          <div class="position-relative justify-content-center align-items-center d-flex px-1 bg-gray site-header__mobile-footer">
-            <?php if(!empty($data['header_button_image'])) {
+          <div
+            class="position-relative justify-content-center align-items-center d-flex px-1 bg-gray site-header__mobile-footer">
+            <?php if (!empty($data['header_button_image'])) {
               echo wp_get_attachment_image(
                 $data['header_button_image'],
                 '',
@@ -176,11 +183,12 @@ $switcher_languages = ob_get_clean();
                   'class' => 'site-header__mobile-footer-img',
                 )
               );
-            }?>
+            } ?>
             <a href="<?php echo esc_url($button['button_url']); ?>"
-                class="text-decoration-none align-items-center d-flex justify-content-center text-black fw-bold site-header__mobile-btn">
-                <span class="site-header__mobile-footer-icon rounded-circle bg-red align-items-center d-flex justify-content-center align-items-center text-white"><?php echo meatdeli_get_svg_icon('arrow-right'); ?></span>
-                <span><?php echo esc_html($button['button_text']); ?></span>
+              class="text-decoration-none align-items-center d-flex justify-content-center text-black fw-bold site-header__mobile-btn">
+              <span
+                class="site-header__mobile-footer-icon rounded-circle bg-red align-items-center d-flex justify-content-center align-items-center text-white"><?php echo meatdeli_get_svg_icon('arrow-right'); ?></span>
+              <span><?php echo esc_html($button['button_text']); ?></span>
             </a>
           </div>
         <?php endif; ?>

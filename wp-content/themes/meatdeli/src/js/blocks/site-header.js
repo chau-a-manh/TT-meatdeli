@@ -64,6 +64,7 @@ export default (el) => {
             e.preventDefault()
             toggleClass('is-active', toggleNavMobile)
             toggleClass('is-active', navMobile)
+             toggleClass('is-active-nav-mobile', el)
             document.body.classList.toggle('nav-mobile-open') // optional: prevent scroll
         })
     }
