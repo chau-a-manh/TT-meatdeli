@@ -123,7 +123,8 @@ class Theme_Init
 			'primary-menu' => __('Primary Menu', 'meatdeli'),
 			'secondary-menu' => __('Secondary Menu', 'meatdeli'),
       'mobile-menu' => __('Mobile Menu', 'meatdeli'),
-      'shop-menu' => __('Shop Menu', 'meatdeli'),
+      'primary-menu-footer' => __('Primary Menu Footer', 'meatdeli'),
+      'secondary-menu-footer' => __('Secondary Menu Footer', 'meatdeli'),
 		]);
 
 		add_filter('use_block_editor_for_post', '__return_false');

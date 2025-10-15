@@ -1,0 +1,18 @@
+.socials__item {
+	width: 35px;
+	height: 35px;
+
+	& + .socials__item {
+		margin-left: 8px;
+	}
+
+	& svg {
+		width: 20px;
+		height: 20px;
+	}
+
+	&:hover {
+		background: var(--color-red);
+		color: var(--color-white);
+	}
+}

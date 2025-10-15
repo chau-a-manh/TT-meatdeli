@@ -1,7 +1,10 @@
-<?php get_template_part('templates/blocks/footer'); ?>
+</main>
+<?php
+get_template_part('templates/blocks/site-footer');
+get_template_part('templates/blocks/back-to-top');
+?>
 </div><!-- #page -->
 <?php
-get_template_part('templates/blocks/slideout-menu');
 ?>
 <?php wp_footer(); ?>
 </body>
