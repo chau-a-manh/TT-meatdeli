@@ -1,0 +1,23 @@
+.site-footer_background {
+	object-fit: cover;
+}
+
+.site-footer__navigation {
+	& a {
+		color: var(--bs-white);
+		font-size: 14px;
+	}
+}
+
+.site-footer__logo-img {
+	max-width: 200px;
+}
+
+.site-footer__hotline,
+.site-footer__socials {
+	border-top: 1px solid var(--color-white);
+
+	@media (--md) {
+		border-top: unset;
+	}
+}
