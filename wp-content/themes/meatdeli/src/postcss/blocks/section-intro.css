@@ -1,0 +1,33 @@
+.section-intro {
+	padding-top: 50px;
+	padding-bottom: 235px;
+	z-index: 2;
+
+	@media (--md) {
+		padding-bottom: 50px;
+	}
+
+	@media (--xxl) {
+		height: calc(100vw / 1920 * 1040);
+		padding-top: calc(100vw / 1920 * 250);
+		padding-bottom: 0;
+	}
+}
+
+.section-intro__content {
+	max-width: 600px;
+	margin: 0 auto;
+	@media (--xxl) {
+		max-width: 100%;
+	}
+}
+
+.section-slider + .section-intro {
+	@media (--xxl) {
+		margin-top: calc(-100vw / 1920 * 200);
+	}
+}
+.section-intro__image {
+	min-height: 100%;
+	object-fit: cover;
+}

@@ -44,3 +44,11 @@
 .fs-35 {
 	font-size: 35px;
 }
+
+.section-title {
+	font-size: 28px;
+
+	@media (--lg) {
+		font-size: 36px;
+	}
+}
