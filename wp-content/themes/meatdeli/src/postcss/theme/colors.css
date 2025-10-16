@@ -1,3 +1,16 @@
+.btn-primary {
+	--bs-btn-border-color: #e21d2a;
+	--bs-btn-bg: #e21d2a;
+	--bs-btn-border-color: #e21d2a;
+	--bs-btn-hover-bg: var(--color-black);
+	--bs-btn-hover-border-color: var(--color-black);
+	--bs-btn-focus-shadow-rgb: 49, 132, 253;
+	--bs-btn-active-bg: #e21d2a;
+	--bs-btn-active-border-color: #e21d2a;
+	--bs-btn-disabled-bg: #e21d2a;
+	--bs-btn-disabled-border-color: #e21d2a;
+}
+
 .bg-red {
 	background-color: var(--color-red);
 }

@@ -14,8 +14,9 @@ get_header();
 $section_slider = get_field('section_slider');
 $section_intro = get_field('section_intro');
 $section_story = get_field('section_story');
-$section_posts = get_field('section_posts');
+$section_culinaries = get_field('section_culinaries');
 $section_awards = get_field('section_awards');
+
 ?>
 
 <div class="layout-home">
@@ -34,8 +35,8 @@ $section_awards = get_field('section_awards');
   ]);
 
   get_template_part('templates/blocks/section-story', null, [
-    'class' => 'position-relative',
     'title' => $section_story['title'],
+    'logo' => get_field('site_logo', 'option'),
     'description' => $section_story['description'],
     'image' => $section_story['image'],
     'image_mobile' => $section_story['image_mobile'],
@@ -43,21 +44,19 @@ $section_awards = get_field('section_awards');
     'button_url' => $section_story['button_url'],
   ]);
 
-  get_template_part('templates/blocks/section-posts', null, [
-    'class' => 'position-relative',
-    'title' => $section_posts['title'],
-    'description' => $section_posts['description'],
-    'categories' => $section_posts['categories'],
-    'sub_description' => $section_posts['sub_description'],
-    'button_text' => $section_posts['button_text'],
-    'button_url' => $section_posts['button_url'],
+  get_template_part('templates/blocks/section-culinaries', null, [
+    'title' => $section_culinaries['title'],
+    'description' => $section_culinaries['description'],
+    'sub_description' => $section_culinaries['sub_description'],
+    'button_text' => $section_culinaries['button_text'],
+    'button_url' => $section_culinaries['button_url'],
   ]);
 
   get_template_part('templates/blocks/section-awards', null, [
     'class' => 'position-relative',
     'title' => $section_awards['title'],
     'description' => $section_awards['description'],
-    'awards' => $section_awards['awards'],
+    'items' => $section_awards['awards'],
   ]);
   ?>
 </div>

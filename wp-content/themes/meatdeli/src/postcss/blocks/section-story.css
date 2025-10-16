@@ -1,0 +1,37 @@
+.section-story {
+	padding: 30px 0 200px;
+
+	@media (--md) {
+		padding: 100px 0;
+	}
+
+	@media (--xxl) {
+		padding: 100px 0;
+	}
+}
+.section-story__content {
+	@media (--md) {
+		max-width: 650px;
+		padding-left: 60px;
+	}
+
+	@media (--xxl) {
+		padding-left: 220px;
+	}
+}
+
+.section-story__image {
+	object-fit: cover;
+	object-position: left bottom;
+}
+
+.section-story__image--pc {
+	object-position: center;
+
+	@media (--md) {
+		transform: scale(1.5);
+	}
+	@media (--xxl) {
+		transform: scale(1);
+	}
+}

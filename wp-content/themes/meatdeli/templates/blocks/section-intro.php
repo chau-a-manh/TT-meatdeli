@@ -22,7 +22,7 @@ $class .= !empty($data['class']) ? ' ' . $data['class'] : '';
   <div class="<?php echo esc_html($class); ?>">
     <?php if (!empty($data['image'])):
       echo wp_get_attachment_image($data['image'], 'full', null, [
-        'class' => !empty($data['image_mobile']) ? 'd-none d-xxl-block pe-none position-absolute w-100 h-auto top-0 left-0 section-intro__image' : 'pe-none position-absolute w-100 h-auto top-0 left-0 section-intro__image',
+        'class' => !empty($data['image_mobile']) ? 'd-none d-xxl-block pe-none position-absolute w-100 h-auto top-0 start-0 section-intro__image' : 'pe-none position-absolute w-100 h-auto top-0 left-0 section-intro__image',
       ]);
 
       ?>
