@@ -31,7 +31,7 @@ if (!empty($items)):
         <div class="position-relative section-logos__item-inner">
         <?php
         get_template_part('templates/core-blocks/image', null, [
-          'class' => 'section-logos__item-image',
+          'class' => 'rounded-2 position-relative section-logos__item-image',
           'image_id' => $item['image'],
           'image_class' => 'w-100 h-auto',
           'image_size' => 'full',
