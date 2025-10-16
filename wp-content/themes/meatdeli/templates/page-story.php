@@ -11,7 +11,6 @@
 
 get_header();
 
-
 ?>
 
 <div class="layout-story">
