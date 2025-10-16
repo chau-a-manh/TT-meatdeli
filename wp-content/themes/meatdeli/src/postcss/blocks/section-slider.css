@@ -1,0 +1,33 @@
+.section-slider__btn-scroll {
+	width: 44px;
+	height: 44px;
+
+	& svg {
+		width: 30px;
+		height: 30px;
+	}
+}
+
+.section-slider__btn-scroll-icon {
+	position: relative;
+	animation: moveDown 2s ease-in-out infinite;
+}
+
+@keyframes moveDown {
+	0% {
+		transform: translateY(-10px);
+		opacity: 0;
+	}
+	45% {
+		transform: translateY(0);
+		opacity: 1;
+	}
+	90% {
+		transform: translateY(10px);
+		opacity: 0;
+	}
+	100% {
+		transform: translateY(-10px);
+		opacity: 0;
+	}
+}

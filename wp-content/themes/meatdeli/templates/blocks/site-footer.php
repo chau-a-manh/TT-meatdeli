@@ -40,7 +40,6 @@ $socials = meatdeli_get_socials();
               ?>
             </div>
           </div>
-
         <?php endif; ?>
         <?php if (!empty($primary_navigation) || !empty($secondary_navigation)): ?>
           <div class="col-12 col-md-5 col-lg-6 mb-2 mb-md-0">
