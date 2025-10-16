@@ -58,6 +58,12 @@ $section_awards = get_field('section_awards');
     'description' => $section_awards['description'],
     'items' => $section_awards['awards'],
   ]);
+   get_template_part('templates/blocks/section-logos', null, [
+    'class' => 'position-relative',
+    'title' => $section_awards['title'],
+    'description' => $section_awards['description'],
+    'items' => $section_awards['logos'],
+  ]);
   ?>
 </div>
 
