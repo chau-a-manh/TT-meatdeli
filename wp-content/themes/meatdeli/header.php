@@ -19,6 +19,7 @@
 
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
+<?php get_template_part( 'templates/blocks/block-loading','' ); ?>
 <div id="page" class="site">
 	<a class="skip-link screen-reader-text" href="#content"><?php esc_html_e( 'Skip to content', 'meatdeli' ); ?></a>
 	<?php get_template_part( 'templates/blocks/site-header','' ); ?>

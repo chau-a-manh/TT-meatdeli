@@ -1,0 +1,16 @@
+.section-logos {
+	padding: 60px 0;
+}
+
+.section-logos__item-image {
+	@mixin ratio 1/2;
+	border: 1px solid var(--color-gray);
+
+	& img {
+		object-fit: contain;
+		width: 80%;
+		height: 80%;
+		left: 10%;
+		top: 10%;
+	}
+}

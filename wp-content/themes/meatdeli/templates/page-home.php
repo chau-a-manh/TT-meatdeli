@@ -16,7 +16,7 @@ $section_intro = get_field('section_intro');
 $section_story = get_field('section_story');
 $section_culinaries = get_field('section_culinaries');
 $section_awards = get_field('section_awards');
-
+$section_logos = get_field('section_logos');
 ?>
 
 <div class="layout-home">
@@ -57,6 +57,12 @@ $section_awards = get_field('section_awards');
     'title' => $section_awards['title'],
     'description' => $section_awards['description'],
     'items' => $section_awards['awards'],
+  ]);
+   get_template_part('templates/blocks/section-logos', null, [
+    'class' => 'position-relative',
+    'title' => $section_logos['title'],
+    'description' => $section_logos['description'],
+    'items' => $section_logos['logos'],
   ]);
   ?>
 </div>
