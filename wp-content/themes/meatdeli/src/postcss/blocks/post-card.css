@@ -1,0 +1,7 @@
+.post-card__item-image {
+	padding-top: calc(100% / 16 * 9);
+
+	& img {
+		object-fit: cover;
+	}
+}
