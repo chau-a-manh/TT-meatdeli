@@ -33,7 +33,7 @@ class Theme_Init
 		add_action('wp_enqueue_scripts', [$this, 'critical_frontend_assets'], 1);
 		add_action('wp_enqueue_scripts', [$this, 'register_frontend_assets'], 60);
 
-		$this->register_layout_hooks();
+		//$this->register_layout_hooks();
 
 		add_action('after_setup_theme', [$this, 'theme_supports']);
 
