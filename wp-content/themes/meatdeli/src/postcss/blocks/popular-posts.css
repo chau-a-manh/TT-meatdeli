@@ -27,8 +27,8 @@
 	}
 }
 
-.popular-posts__overlay  {
-  background: linear-gradient(0deg,var(--color-black) 0%, transparent 100%);
+.popular-posts__overlay {
+	background: linear-gradient(0deg, var(--color-black) 0%, transparent 100%);
 }
 .popular-posts__item-title {
 	transition: 0.3s ease;
