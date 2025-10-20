@@ -60,7 +60,7 @@ if (!empty($related_posts_query) && $related_posts_query->have_posts()) : ?>
   <div class="mt-3 related-posts">
     <div class="container">
       <div class="border-top pt-3 related-posts__inner">
-        <h2 class="fs-36 text-center mb-1"><?php echo __('Related posts', 'meatdeli'); ?></h2>
+        <h2 class="section-title text-center mb-1"><?php echo __('Related posts', 'meatdeli'); ?></h2>
         <div class="row g-3">
         <?php  
           while ($related_posts_query->have_posts()) : $related_posts_query->the_post();  ?>

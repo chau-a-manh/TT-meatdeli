@@ -1,0 +1,44 @@
+.popular-posts__main {
+	display: grid;
+	grid-template-columns: 1fr;
+	grid-gap: 20px;
+
+	@media (--md) {
+		grid-template-columns: 2fr 1fr;
+		grid-template-rows: 1fr 1fr;
+
+		& > .popular-posts__item {
+			&:hover {
+				& .popular-posts__item-image {
+					transform: scale(1.1);
+				}
+				& .popular-posts__item-title {
+					color: var(--color-red);
+				}
+			}
+			&:nth-child(1) {
+				grid-row: 1 / span 2;
+
+				& .popular-posts__item-title {
+					font-size: 28px;
+				}
+			}
+		}
+	}
+}
+
+.popular-posts__overlay {
+	background: linear-gradient(0deg, var(--color-black) 0%, transparent 100%);
+}
+.popular-posts__item-title {
+	transition: 0.3s ease;
+}
+
+.popular-posts__item-image {
+	object-fit: cover;
+	transition: 0.3s ease;
+}
+
+.popular-posts__item {
+	min-height: 220px;
+}
