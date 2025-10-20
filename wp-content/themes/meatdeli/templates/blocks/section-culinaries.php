@@ -43,7 +43,7 @@ if ($query->have_posts()): ?>
             <div class="text-white text-center d-flex p-1 align-items-center justify-content-center position-relative  overflow-hidden section-culinaries__item">
                 <?php if ( has_post_thumbnail() ) {
                    echo wp_get_attachment_image(get_post_thumbnail_id(get_the_ID()), 'large', false, [
-                    'class' => 'pe-none position-absolute w-100 h-100 top-0 start-0 section-post__item-image',
+                    'class' => 'pe-none position-absolute w-100 h-100 top-0 start-0 section-culinarie__item-image',
                   ]);
                 } 
                 ?>
@@ -54,11 +54,11 @@ if ($query->have_posts()): ?>
                       $first = reset( $terms );
                       echo '<p class="small mb-0 text-uppercase">' . esc_html( $first->name ) . '</p>';
                     } ?>
-                  <h3 class="fs-28 section-post_item-title">
+                  <h3 class="fs-28 section-culinarie__item-title">
                       <?php the_title(); ?>
                   </h3>
                 </div>
-                <span class="position-absolute top-0 start-0 end-0 bottom-0 bg-black opacity-50"></span>
+                <span class="position-absolute top-0 start-0 end-0 bottom-0 opacity-50 bg-black section-culinaries__overlay"></span>
                 <a href="<?php the_permalink(); ?>" class="position-absolute top-0 start-0 end-0 bottom-0 z-3" title="<?php the_title(); ?>"></a>
             </div>
           <?php endwhile; ?>

@@ -17,7 +17,7 @@
 
 		& > .section-culinaries__item {
 			&:hover {
-				& .section-post__item-image {
+				& .section-culinarie__item-image {
 					transform: scale(1.1);
 				}
 			}
@@ -32,7 +32,7 @@
 	}
 }
 
-.section-post__item-image {
+.section-culinarie__item-image {
 	object-fit: cover;
 	transition: 0.3s ease;
 }
