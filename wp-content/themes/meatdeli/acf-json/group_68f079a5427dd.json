@@ -20,8 +20,8 @@
             "sub_fields": [
                 {
                     "key": "field_68f07a79629f7",
-                    "label": "Cooler",
-                    "name": "cooler",
+                    "label": "Storage Temperature",
+                    "name": "storage_temperature",
                     "aria-label": "",
                     "type": "text",
                     "instructions": "",
@@ -41,8 +41,8 @@
                 },
                 {
                     "key": "field_68f07aaa629f8",
-                    "label": "Preliminary processing",
-                    "name": "preliminary_processing",
+                    "label": "Preparation Time",
+                    "name": "preparation_time",
                     "aria-label": "",
                     "type": "text",
                     "instructions": "",
@@ -83,8 +83,8 @@
                 },
                 {
                     "key": "field_68f07b03629fa",
-                    "label": "Ration",
-                    "name": "ration",
+                    "label": "Servings",
+                    "name": "servings",
                     "aria-label": "",
                     "type": "text",
                     "instructions": "",
@@ -127,8 +127,8 @@
         },
         {
             "key": "field_68f6f08edcb65",
-            "label": "Ingredient",
-            "name": "ingredient",
+            "label": "Ingredients",
+            "name": "ingredients",
             "aria-label": "",
             "type": "wysiwyg",
             "instructions": "",
@@ -148,8 +148,8 @@
         },
         {
             "key": "field_68f6f0aadcb66",
-            "label": "Preliminary processing",
-            "name": "preliminary_processing",
+            "label": "Preparation Steps",
+            "name": "preparation_steps",
             "aria-label": "",
             "type": "wysiwyg",
             "instructions": "",
@@ -169,8 +169,8 @@
         },
         {
             "key": "field_68f6f0c8dcb67",
-            "label": "Making",
-            "name": "making",
+            "label": "Cooking Steps",
+            "name": "cooking_steps",
             "aria-label": "",
             "type": "wysiwyg",
             "instructions": "",
@@ -190,8 +190,8 @@
         },
         {
             "key": "field_68f6f0dbdcb68",
-            "label": "Serve",
-            "name": "serve",
+            "label": "Serving Suggestions",
+            "name": "serving_suggestions",
             "aria-label": "",
             "type": "wysiwyg",
             "instructions": "",
@@ -228,5 +228,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1761014023
+    "modified": 1761021285
 }
