@@ -46,4 +46,22 @@ if ($post_query->have_posts() && $post_query->max_num_pages > 1):
 	]);
 endif;
 
+$document_args = [
+	'post_type' => 'document',
+	'posts_per_page' => 3,
+	'update_post_meta_cache' => false,
+	'update_post_term_cache' => false,
+	'fields' => 'ids'
+];
+
+$document_query = new WP_Query($document_args);
+
+if ( $document_query->have_posts() ) :
+	get_template_part('templates/blocks/document-list', null, [
+		'class' => 'mb-3',
+		'title' => __('Legal Information', 'meatdeli'),
+		'post_ids' => $document_query->posts,
+	]);
+endif;
+
 get_footer();
