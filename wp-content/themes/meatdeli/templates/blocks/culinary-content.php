@@ -22,20 +22,22 @@ $_class = 'position-relative culinary-content';
 			<h1 class="m-0 h1 fw-bold culinary-content__title"><?php echo esc_html( get_the_title( $data['post_id'] ) ); ?></h1>
 			<div class="culinary-content__post-meta"></div>
 		</div>
-		<div class="culinary-content__main">
-			<?php foreach( $rows as $row ) : ?>
-				<div class="culinary-content__row">
-					<div class="row">
-						<div class="col-12 mb-2 col-lg-6 mb-lg-0">
-							<h3 class="culinary-content__row-title"><?php echo esc_html( $row['title'] ); ?></h3>
-						</div>
-						<div class="col-12 col-lg-6">
-							<div class="culinary-content__row-description"><?php echo wp_kses_post( $row['description'] ); ?></div>
+		<?php if ( !empty( $rows ) ) : ?>
+			<div class="culinary-content__main">
+				<?php foreach( $rows as $row ) : ?>
+					<div class="culinary-content__row">
+						<div class="row">
+							<div class="col-12 mb-2 col-lg-6 mb-lg-0">
+								<h3 class="culinary-content__row-title"><?php echo esc_html( $row['title'] ); ?></h3>
+							</div>
+							<div class="col-12 col-lg-6">
+								<div class="culinary-content__row-description"><?php echo wp_kses_post( $row['description'] ); ?></div>
+							</div>
 						</div>
 					</div>
-				</div>
-			<?php endforeach; ?>
-		</div>
+				<?php endforeach; ?>
+			</div>
+		<?php endif; ?>
 	</div>
 </div>
 
