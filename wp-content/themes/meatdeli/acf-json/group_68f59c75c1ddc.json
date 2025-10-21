@@ -17,7 +17,7 @@
                 "id": ""
             },
             "return_format": "url",
-            "library": "all",
+            "library": "uploadedTo",
             "min_size": "",
             "max_size": "",
             "mime_types": "",
@@ -42,5 +42,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1760944531
+    "modified": 1761015180
 }
