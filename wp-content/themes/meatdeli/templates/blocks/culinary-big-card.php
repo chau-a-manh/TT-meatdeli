@@ -42,7 +42,7 @@ if ( !empty( $data['post_title']) ) :
 			<div class="bg-white rounded-4 p-2 text-center culinary-big-card__inner">
 				<p class="m-0 text-warning culinary-big-card__term"><?php echo esc_html( $meat_term_name ); ?></p>
 				<h3 class="culinary-big-card__title"><?php echo esc_html( $data['title'] ); ?></h3>
-				<p class="culinary-bug-card__meta">
+				<p class="culinary-big-card__meta">
 					<?php foreach( $post_metas as $index => $post_meta ) : ?>
 						<?php if ($index > 0) :?><span class="separator">|</span><?php endif; ?>
 						<span><?php echo esc_html( $post_meta['label'] ) ?>:</span>
