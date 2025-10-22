@@ -5,7 +5,7 @@ export default (el) => {
   const districtSelect = select('.js-select-district', el);
   const storesEl = select('.js-store-list', el);
   const countEl = select('.js-number-location', el);
-  const defaultDistricts = districtSelect?.innerHTML || '';
+  const defaultDistricts = districtSelect?.innerHTML;
 
   if (!citySelect || !districtSelect) return;
 
@@ -66,10 +66,12 @@ export default (el) => {
     }
   };
 
-  // --- Sự kiện thay đổi ---
   citySelect.addEventListener('change', () => {
     const cityId = citySelect.value;
-    if (cityId) loadCityData(cityId);
+    if(!cityId) {
+      districtSelect.innerHTML = defaultDistricts;
+    }
+    loadCityData(cityId);
   });
 
   districtSelect.addEventListener('change', () => {
@@ -78,17 +80,15 @@ export default (el) => {
     if (cityId) loadDistrictData(cityId, districtId);
   });
 
-  // --- Load dữ liệu lần đầu ---
   const initialCity = citySelect.value;
   const initialDistrict = districtSelect.value;
 
   if (initialCity) {
-    // Nếu có city mặc định → load city và district tương ứng
+
     loadCityData(initialCity).then(() => {
       if (initialDistrict) loadDistrictData(initialCity, initialDistrict);
     });
   } else {
-    // Nếu chưa có city chọn → có thể load toàn bộ store mặc định
     request('change_city', { city_id: 0 }).then(result => {
       if (result.success) updateStores(result.data);
     });
