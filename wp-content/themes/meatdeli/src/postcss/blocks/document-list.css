@@ -1,0 +1,10 @@
+.container.document-list__container {
+	@media (--lg) {
+		max-width: 740px !important;
+	}
+}
+
+.document-list__footer-button {
+	background: var(--bs-gray-300);
+	border: 1px solid var(--bs-gray-500);
+}
