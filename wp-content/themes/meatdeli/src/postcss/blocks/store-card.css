@@ -1,0 +1,23 @@
+.store-card__map-wrapper {
+	width: 150px;
+	min-height: 150px;
+	background-color: var(--color-gray);
+}
+
+.store-card__map {
+	& > iframe {
+		width: 100%;
+		height: 150px;
+	}
+}
+
+.store-card__phone,
+.store-card__business-hours,
+.store-card__address {
+	gap: 6px;
+	margin-top: 6px;
+}
+
+.store-card__title {
+	margin-bottom: 10px;
+}
