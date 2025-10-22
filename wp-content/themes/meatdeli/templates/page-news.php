@@ -58,7 +58,7 @@ $document_query = new WP_Query($document_args);
 
 if ( $document_query->have_posts() ) :
 	get_template_part('templates/blocks/document-list', null, [
-		'class' => 'mb-3',
+		'class' => 'bg-gray py-2 py-lg-4',
 		'title' => __('Legal Information', 'meatdeli'),
 		'post_ids' => $document_query->posts,
 	]);
