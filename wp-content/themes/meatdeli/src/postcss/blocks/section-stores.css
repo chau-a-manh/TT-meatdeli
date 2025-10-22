@@ -1,0 +1,14 @@
+.section-stores {
+	padding: 200px 0;
+}
+
+.section-stores__list-content {
+	max-height: 550px;
+	overflow: auto;
+}
+.section-stores__btn {
+	&:hover {
+		background-color: var(--bs-black);
+		color: var(--bs-white);
+	}
+}
