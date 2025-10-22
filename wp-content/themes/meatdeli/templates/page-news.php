@@ -34,14 +34,14 @@ $post_args = [
 $post_query = new WP_Query($post_args);
 
 get_template_part('templates/blocks/post-grid', null, [
-	'class' => 'mb-3',
+	'class' => 'mb-2',
 	'title' => __('Other news', 'meatdeli'),
 	'post_ids' => $post_query->posts,
 ]);
 
 if ($post_query->have_posts() && $post_query->max_num_pages > 1):
 	get_template_part('templates/blocks/pagination', null, [
-		'class' => 'mt-3',
+		'class' => 'mb-4 pb-2',
 		'post_query' => $post_query
 	]);
 endif;
@@ -58,7 +58,7 @@ $document_query = new WP_Query($document_args);
 
 if ( $document_query->have_posts() ) :
 	get_template_part('templates/blocks/document-list', null, [
-		'class' => 'mb-3',
+		'class' => 'bg-gray py-2 py-lg-4',
 		'title' => __('Legal Information', 'meatdeli'),
 		'post_ids' => $document_query->posts,
 	]);
