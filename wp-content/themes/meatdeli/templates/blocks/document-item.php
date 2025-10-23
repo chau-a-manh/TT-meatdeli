@@ -16,7 +16,7 @@ $post_date = get_the_date('d/m/Y', $data['post_id']);
 $document_url = get_field('file', $data['post_id']);
 ?>
 
-<div class="d-flex mb-2 bg-white shadow-lg rounded-2 overflow-hidden document-item">
+<div class="d-flex bg-white shadow-lg rounded-2 overflow-hidden document-item">
 	<div class="d-flex align-items-center flex-grow-1 p-1 document-item__content">
 		<span class="d-flex align-items-center justify-content-center text-danger document-item__icon document-item__icon--default pe-none"><?php echo meatdeli_get_svg_icon('document'); ?></span>
 		<h3 class="fs-14 flex-grow-1 m-0 fw-normal document-item__title"><?php echo esc_html( $post_title ); ?></h3>

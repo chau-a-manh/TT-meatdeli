@@ -26,7 +26,7 @@ if ( !empty( $data['post_ids'] ) ) : ?>
 			<?php endif; ?>
 			<div class="document-list__main">
 				<?php foreach ( $data['post_ids'] as $post_id ): ?>
-					<div class="col-12 mb-2 document-list__col">
+					<div class="col-12 mb-1 document-list__col">
 						<?php get_template_part('templates/blocks/document-item', null, [
 							'post_id' => $post_id
 						]); ?>

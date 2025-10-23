@@ -5,6 +5,10 @@
 }
 
 .document-list__footer-button {
-	background: var(--bs-gray-300);
+	background: var(--bs-gray-400);
 	border: 1px solid var(--bs-gray-500);
+
+	&:hover {
+		background: var(--bs-gray-500);
+	}
 }
