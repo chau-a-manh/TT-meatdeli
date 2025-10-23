@@ -67,7 +67,7 @@ $class .= !empty($data['class']) ? ' ' . $data['class'] : '';
               </div>
               <div class="w-md-20">
                 <button type="button" id="btn-near-me"
-                  class="btn px-0 fs-13 text-uppercase cursor-pointer fw-bold px-1 px-md-0 h-100 w-md-100 bg-red text-white section-stores__btn">
+                  class="btn px-0 fs-13 text-uppercase cursor-pointer fw-bold px-1 px-md-0 h-100 w-md-100 bg-red text-white section-stores__btn js-btn-near-me">
                   <span class="pe-none"><?php echo meatdeli_get_svg_icon('location'); ?></span>
                   <span class="pe-none"><?php echo __('Near me', 'meatdeli'); ?></span>
                 </button>
@@ -75,28 +75,28 @@ $class .= !empty($data['class']) ? ' ' . $data['class'] : '';
             </div>
           </div>
           <p class="my-2 text-center text-uppercase fw-bold"><?php echo __('Or type to search', 'meatdeli'); ?></p>
-          <form action="" class="section-stores__search-form js-search-form">
-            <div class="input-group border-bottom border-2 border-red d-flex mb-3">
-              <input type="text" class="form-control flex-fill border-0 bg-transparent" placeholder="Type in my address"
-                aria-label="Type in my address" aria-describedby="button-addon2">
+          <form action="" class="section-stores__search-form border-bottom border-2 border-red js-search-form">
+            <div class="input-group border-bottom border-1 border-light d-flex">
+              <input type="text" class="form-control flex-fill border-0 bg-transparent" placeholder="<?php echo __('Enter your address', 'meatdeli'); ?>"
+                aria-label="<?php echo __('Enter your address', 'meatdeli'); ?>" aria-describedby="button-addon2">
               <button class="btn border-0 px-0" type="submit"
                 id="button-addon2"><?php echo meatdeli_get_svg_icon('search'); ?> </button>
             </div>
           </form>
         </div>
         <div class="col-12 col-md-6 section-stores__col section-stores__col--content">
-          <div class="shadow-lg bg-white section-stores__list">
+          <div class="shadow-lg pb-1 bg-white section-stores__list">
             <div
               class="px-2 py-2 gap-1 fs-13 shadow-sm border-bottom d-flex justify-content-between bg-white section-stores__list-header">
               <div class="">
                 <span class="section-stores__number-location js-number-location"></span>
                 <span><?php echo __('Locations', 'meatdeli'); ?></span>
               </div>
-              <div class="">
-                <?php echo __('How far away from me', 'meatdeli'); ?>
+              <div class="js-distance-label">
+                <?php echo __('Distance from me', 'meatdeli'); ?>
               </div>
             </div>
-            <div id="store-results" class="p-1 section-stores__list-content js-store-list"></div>
+            <div id="store-results" class="p-1 pb-0 d-flex flex-column gap-1 section-stores__list-content js-store-list"></div>
           </div>
         </div>
       </div>

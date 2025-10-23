@@ -1,4 +1,4 @@
-import { select } from 'lib/dom';
+import { select, addClass , removeClass} from 'lib/dom';
 
 export default (el) => {
   const citySelect = select('.js-select-city', el);
@@ -6,13 +6,11 @@ export default (el) => {
   const storesEl = select('.js-store-list', el);
   const countEl = select('.js-number-location', el);
   const defaultDistricts = districtSelect?.innerHTML;
+  const nearMeBtn = select('.js-btn-near-me', el);
+  const distanceLabel = select('.js-distance-label', el);
+  if (!citySelect || !districtSelect || !nearMeBtn) return;
 
-  if (!citySelect || !districtSelect) return;
-
-  const updateStores = (data) => {
-    storesEl.innerHTML = data?.stores_html || '';
-    countEl.textContent = data?.count || '0';
-  };
+  let userLocation = { lat: null, lng: null };
 
   const request = async (action, params = {}) => {
     const formData = new FormData();
@@ -31,19 +29,52 @@ export default (el) => {
     return response.json();
   };
 
+  const updateStores = (data) => {
+    storesEl.innerHTML = data?.stores_html || '';
+    countEl.textContent = data?.count || '0';
+  };
+
+
+  const getUserLocation = (callback) => {
+        if (!navigator.geolocation) {
+          if (distanceLabel) addClass('d-none', distanceLabel)
+          return callback(null);
+        }
+
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            userLocation = {
+              lat: position.coords.latitude,
+              lng: position.coords.longitude,
+            };
+
+            if (distanceLabel) removeClass('d-none', distanceLabel)
+            callback(userLocation);
+          },
+          (error) => {
+            if (distanceLabel) addClass('d-none', distanceLabel)
+            callback(null);
+          },
+          { enableHighAccuracy: true, timeout: 8000 }
+        );
+      };
+
+
   const loadCityData = async (cityId) => {
     districtSelect.innerHTML = defaultDistricts;
 
     try {
-      const result = await request('change_city', { city_id: cityId });
-      if (!result.success) {
-        console.warn('Failed to load districts');
-        return;
-      }
+      const result = await request('change_city', {
+        city_id: cityId,
+        lat: userLocation.lat,
+        lng: userLocation.lng,
+      });
+
+      if (!result.success) return console.warn('Failed to load districts');
 
       const districts = result.data?.districts || [];
       const districtOptions = districts
-        .map(d => `<option value="${d.id}">${d.name}</option>`)
+        .map((d) => `<option value="${d.id}">${d.name}</option>`)
         .join('');
 
       districtSelect.innerHTML = defaultDistricts + districtOptions;
@@ -59,6 +90,8 @@ export default (el) => {
       const result = await request('change_district', {
         city_id: cityId,
         district_id: districtId,
+        lat: userLocation.lat,
+        lng: userLocation.lng,
       });
       updateStores(result.data);
     } catch (error) {
@@ -68,8 +101,9 @@ export default (el) => {
 
   citySelect.addEventListener('change', () => {
     const cityId = citySelect.value;
-    if(!cityId) {
+    if (!cityId) {
       districtSelect.innerHTML = defaultDistricts;
+      return;
     }
     loadCityData(cityId);
   });
@@ -80,17 +114,31 @@ export default (el) => {
     if (cityId) loadDistrictData(cityId, districtId);
   });
 
-  const initialCity = citySelect.value;
-  const initialDistrict = districtSelect.value;
-
-  if (initialCity) {
-
-    loadCityData(initialCity).then(() => {
-      if (initialDistrict) loadDistrictData(initialCity, initialDistrict);
+  nearMeBtn.addEventListener('click', () => {
+    getUserLocation((coords) => {
+      if (!coords) return;
+      const cityId = citySelect.value || 0;
+      const districtId = districtSelect.value || 0;
+      loadDistrictData(cityId, districtId);
     });
-  } else {
-    request('change_city', { city_id: 0 }).then(result => {
-      if (result.success) updateStores(result.data);
-    });
-  }
+  });
+
+  getUserLocation((coords) => {
+    const cityId = citySelect.value || 0;
+    const districtId = districtSelect.value || 0;
+
+    if (cityId) {
+      loadCityData(cityId).then(() => {
+        if (districtId) loadDistrictData(cityId, districtId);
+      });
+    } else {
+      request('change_city', {
+        city_id: 0,
+        lat: coords?.lat,
+        lng: coords?.lng,
+      }).then((result) => {
+        if (result.success) updateStores(result.data);
+      });
+    }
+  });
 };

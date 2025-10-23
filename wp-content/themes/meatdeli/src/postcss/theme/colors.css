@@ -11,6 +11,10 @@
 	--bs-btn-disabled-border-color: #e21d2a;
 }
 
+.border-red {
+	border-color: var(--color-red);
+}
+
 .bg-red {
 	background-color: var(--color-red);
 }
