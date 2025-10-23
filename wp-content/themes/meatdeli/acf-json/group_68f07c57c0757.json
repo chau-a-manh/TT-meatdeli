@@ -160,8 +160,8 @@
         },
         {
             "key": "field_68f07da1f13d0",
-            "label": "Section Procedure",
-            "name": "section_procedure",
+            "label": "Section Process",
+            "name": "section_process",
             "aria-label": "",
             "type": "group",
             "instructions": "",
@@ -223,8 +223,8 @@
                 },
                 {
                     "key": "field_68f07dcef13d3",
-                    "label": "Content",
-                    "name": "content",
+                    "label": "Steps",
+                    "name": "steps",
                     "aria-label": "",
                     "type": "repeater",
                     "instructions": "",
@@ -235,7 +235,7 @@
                         "class": "",
                         "id": ""
                     },
-                    "layout": "",
+                    "layout": "table",
                     "pagination": 0,
                     "min": 0,
                     "max": 0,
@@ -342,8 +342,8 @@
         },
         {
             "key": "field_68f07f08f13d8",
-            "label": "Section Advantage",
-            "name": "section_advantage",
+            "label": "Section Advantages",
+            "name": "section_advantages",
             "aria-label": "",
             "type": "group",
             "instructions": "",
@@ -596,5 +596,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1761097636
+    "modified": 1761202143
 }
