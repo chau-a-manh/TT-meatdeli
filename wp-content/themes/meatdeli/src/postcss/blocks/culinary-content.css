@@ -1,0 +1,11 @@
+.culinary-content {
+	transform: translateY(-40px);
+}
+
+.culinary-content__wrapper {
+	box-shadow: 2px 2px 61px -18px rgba(0, 0, 0, 0.5);
+
+	@media (--lg) {
+		max-width: 880px;
+	}
+}

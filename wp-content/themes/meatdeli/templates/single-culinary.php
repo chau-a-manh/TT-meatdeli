@@ -25,18 +25,19 @@ $current_post_id = get_the_ID();
 	]);
 	?>
 	<div class="layout__main">
-		<?php
+		<div class="container">
+			<?php
+			get_template_part('templates/core-blocks/image', null, [
+				'class' => 'w-100 ratio ratio-16x9 image--cover layout__image',
+				'image_size' => 'full',
+				'image_id' => get_post_thumbnail_id()
+			]);
 
-		get_template_part('templates/core-blocks/image', null, [
-			'class' => 'ratio ratio-16x9 image--cover layout__image',
-			'image_id' => get_post_thumbnail_id()
-		]);
-
-		get_template_part('templates/blocks/culinary-content', null, [
-			'post_id' => $current_post_id
-		]);
-
-		?>
+			get_template_part('templates/blocks/culinary-content', null, [
+				'post_id' => $current_post_id
+			]);
+			?>
+		</div>
 	</div>
 	<?php
 
