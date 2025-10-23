@@ -1,10 +1,15 @@
 .store-card__map-wrapper {
-	width: 150px;
 	min-height: 150px;
-	background-color: var(--color-gray);
+	@media (--md) {
+		width: 150px;
+	}
 }
 
 .store-card__map {
+	height: 150px;
+	@media (--md) {
+		width: 150px;
+	}
 	& > iframe {
 		width: 100%;
 		height: 150px;
@@ -25,4 +30,8 @@
 
 .store-card__title {
 	margin-bottom: 10px;
+}
+
+.store-card__distance {
+	padding-right: 5px;
 }
