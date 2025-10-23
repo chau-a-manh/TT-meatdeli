@@ -24,7 +24,8 @@ get_template_part('templates/blocks/culinary-intro', null, [
 	'title' => 'MEATDeli',
 	// 'static_mobile_filename' => 'bg-culinary.png'
 	'image_left_filename' => 'imgleft.png',
-    'image_right_filename' => 'imgright.png'
+    'image_right_filename' => 'imgright.png',
+	'image_line_filename' => 'line.png'
 ]);
 
 $post_args = [
