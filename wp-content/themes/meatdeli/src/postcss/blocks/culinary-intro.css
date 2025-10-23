@@ -1,0 +1,38 @@
+.culinary-content__container {
+	@media (--lg) {
+		max-width: 1200px;
+	}
+}
+
+.culinary-intro__header {
+	max-width: 800px;
+}
+
+.culinary-intro__title {
+	margin: 0;
+}
+
+.culinary-intro__image-left,
+.culinary-intro__image-right {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 250px;
+	z-index: 10;
+}
+
+.culinary-intro__image-left {
+	left: 0;
+
+	@media (--lg) {
+		width: 427px;
+	}
+}
+
+.culinary-intro__image-right {
+	right: 0;
+
+	@media (--lg) {
+		width: 376px;
+	}
+}

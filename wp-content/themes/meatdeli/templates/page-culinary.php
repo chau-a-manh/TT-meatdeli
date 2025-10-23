@@ -19,11 +19,13 @@ get_template_part('templates/blocks/hero-image', null, [
 	'overlay_opacity' => 0.3,
 ]);
 
-// get_template_part('templates/blocks/intro-image', null, [
-// 	'class' => 'mb-2 mb-lg-4',
-// 	'title' => get_the_title(),
-// 	'static_mobile_filename' => 'bg-culinary.png'
-// ]);
+get_template_part('templates/blocks/culinary-intro', null, [
+	'class' => 'mb-2 mb-lg-4',
+	'title' => 'MEATDeli',
+	// 'static_mobile_filename' => 'bg-culinary.png'
+	'image_left_filename' => 'imgleft.png',
+    'image_right_filename' => 'imgright.png'
+]);
 
 $post_args = [
 	'post_type' => 'culinary',
@@ -34,13 +36,13 @@ $post_args = [
 
 $post_query = new WP_Query($post_args);
 
-if ($post_query->have_posts()) :
+if ($post_query->have_posts() ) :
 
-?>
+	?>
 	<div class="mb-2 mb-lg-2 text-center section-title">
 		<h2 class="m-0 h2 fw-bold section-title__title"><?php esc_html_e('Latest delicious dishes', 'meatdeli'); ?></h2>
 	</div>
-<?php
+	<?php
 
 	get_template_part('templates/blocks/culinary-big-card', null, [
 		'post_id' => $post_query->posts[0]
@@ -51,7 +53,7 @@ if ($post_query->have_posts()) :
 		'post_type' => 'culinary'
 	]);
 
-	if (count($post_query->posts) > 1) {
+	if (count( $post_query->posts ) > 1) {
 		get_template_part('templates/blocks/culinary-grid', null, [
 			'post_ids' => array_slice($post_query->posts, 1)
 		]);
