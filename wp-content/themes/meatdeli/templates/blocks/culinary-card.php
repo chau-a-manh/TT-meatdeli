@@ -32,21 +32,27 @@ $post_metas = [
 ];
 
 $_class = 'position-relative culinary-card';
+$_class .= !empty($data['class']) ? esc_attr(' ' . $data['class']) : '';
 
-if ( !empty( $data['post_title']) ) :
+if ( !empty( $post_title ) ) :
 	?>
 	<div class="<?php echo esc_html($_class); ?>">
-		<a class="d-flex mb-1 mb-lg-2" href="<?php echo esc_url_raw( $post_url ); ?>">
+		<a class="w-100 d-flex" href="<?php echo esc_url_raw( $post_url ); ?>">
 			<?php get_template_part('templates/core-blocks/image', null, [
 				'image_id' => $post_thumbnail_id,
-				'class' => 'ratio ratio-16x9 image--cover pe-none culinary-card__image'
+				'image_size' => 'large',
+				'image_lazyload' => true,
+				'class' => 'w-100 ratio ratio-4x3 image--cover pe-none culinary-card__image'
 			]); ?>
 		</a>
-		<div class="culinary-card__content">
-			<div class="bg-white rounded-4 p-2 text-center culinary-card__inner">
-				<p class="m-0 text-warning culinary-card__term"><?php echo esc_html( $meat_term_name ); ?></p>
-				<h3 class="culinary-card__title"><?php echo esc_html( $data['title'] ); ?></h3>
-				<p class="m-0 culinary-card__meta">
+		<div class="w-100 d-flex justify-content-center flex-grow-1 mt-1 culinary-card__content">
+			<div class="px-2 d-flex flex-column text-center culinary-card__inner">
+				<p class="m-0 fs-14 text-primary text-uppercase culinary-card__term"><?php echo esc_html( $meat_term_name ); ?></p>
+				<h3 class="h5 m-0 fw-bold culinary-card__title">
+					<a class="text-decoration-none text-dark culinary-card__title-link" href="<?php echo esc_url_raw( $post_url ); ?>"><?php echo esc_html( $post_title ); ?></a>
+				</h3>
+				<div class="w-100 d-block mb-1 culinary-card__spacer pe-none"></div>
+				<p class="mt-auto mb-0 fs-12 text-dark border-top border-bottom py-1 culinary-card__meta">
 					<?php foreach( $post_metas as $index => $post_meta ) : ?>
 						<?php if ($index > 0) :?><span class="separator">|</span><?php endif; ?>
 						<span><?php echo esc_html( $post_meta['label'] ) ?>:</span>
