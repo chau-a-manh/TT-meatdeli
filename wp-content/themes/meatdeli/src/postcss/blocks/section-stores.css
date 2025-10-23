@@ -1,5 +1,9 @@
 .section-stores {
-	padding: 200px 0 120px;
+	padding: 100px 0;
+
+	@media (--md) {
+		padding: 200px 0 120px;
+	}
 }
 
 .section-stores__list-content {

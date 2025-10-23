@@ -34,7 +34,7 @@ $class .= !empty($data['class']) ? ' ' . $data['class'] : '';
     </div>
     <div class="mt-2 section-stores__main">
       <div class="row">
-        <div class="col-12 col-md-6 section-stores__col section-stores__col--search">
+        <div class="col-12 col-lg-6 section-stores__col section-stores__col--search">
           <div class="section-stores__filter">
             <div class="d-flex flex-column gap-1 gap-md-0 flex-md-row section-stores__filter-form">
               <div class="w-md-80 pe-md-1">
@@ -84,7 +84,7 @@ $class .= !empty($data['class']) ? ' ' . $data['class'] : '';
             </div>
           </form>
         </div>
-        <div class="col-12 col-md-6 section-stores__col section-stores__col--content">
+        <div class="col-12 col-lg-6 section-stores__col mt-2 mt-lg-0 section-stores__col--content">
           <div class="shadow-lg pb-1 bg-white section-stores__list">
             <div
               class="px-2 py-2 gap-1 fs-13 shadow-sm border-bottom d-flex justify-content-between bg-white section-stores__list-header">

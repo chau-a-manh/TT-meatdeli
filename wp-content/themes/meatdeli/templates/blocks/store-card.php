@@ -22,7 +22,7 @@ if (!empty($data['post_id'])):
 
   ?>
   <div class="position-relative store-card border border-1">
-    <div class="d-flex store-card__content">
+    <div class="d-md-flex store-card__content">
       <div class="store-card__map-wrapper">
         <div class="position-relative overflow-hidden store-card__map">
           <?php if (!empty($map)): ?>
@@ -30,8 +30,8 @@ if (!empty($data['post_id'])):
           <?php endif; ?>
         </div>
       </div>
-      <div class="flex-fill d-flex p-1">
-        <div class="flex-fill  store-card__info">
+      <div class="flex-fill d-flex p-1 pe-0">
+        <div class="flex-fill pe-1 store-card__info">
           <?php if (!empty($title)): ?>
             <p class="fw-bold store-card__title">
               <span><?php echo esc_html($title); ?></span>
@@ -57,7 +57,7 @@ if (!empty($data['post_id'])):
           <?php endif; ?>
         </div>
         <?php if (!empty($data['distance'])): ?>
-          <div class="store-card__distance fs-13 fw-bold">
+          <div class="store-card__distance text-end fs-13 fw-bold">
             <?php echo $data['distance']; ?>
           </div>
         <?php endif; ?>
