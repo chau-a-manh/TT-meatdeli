@@ -34,26 +34,17 @@ if (!empty($data['static_pc_filename']) || !empty($data['static_mobile_filename'
 		]);
 		?>
 
-		<span class="position-absolute top-0 start-0 bottom-0 end-0 bg-black"
-			style="opacity: <?php echo esc_attr($data['overlay_opacity']); ?>;"></span>
+		<span class="position-absolute top-0 start-0 bottom-0 end-0 bg-black opacity-50 hero-image__overlay"></span>
 
-		<div class="d-flex justify-content-center align-items-center text-white position-absolute top-0 start-0 bottom-0 end-0 hero-banner__content text-center px-3">
-			<div>
-				<?php if (!empty($data['title'])) : ?>
-					<h1 class="fs-35 fw-bold text-uppercase mb-0">
-						<?php echo esc_html($data['title']); ?>
-					</h1>
-				<?php endif; ?>
-
-				<?php if (!empty($data['subtitle'])) : ?>
-					<p class="mt-2 fs-20 mb-0">
-						<?php echo esc_html($data['subtitle']); ?>
-					</p>
-				<?php endif; ?>
-			</div>
+		<div class="d-flex justify-content-center align-items-center text-white position-absolute top-0 start-0 bottom-0 end-0 hero-image__content text-center px-3">
+			<?php if (!empty($data['title'])) : ?>
+				<h1 class="fs-35 fw-bold text-uppercase mb-0 hero-image__title">
+					<?php echo esc_html($data['title']); ?>
+				</h1>
+			<?php endif; ?>
 		</div>
 
-		<div class="position-absolute bottom-0 start-0 w-100">
+		<div class="position-absolute bottom-0 start-0 w-100 hero-image__bottom-image-wrapper">
 			<?php
 			get_template_part('templates/core-blocks/responsive-static-image', null, [
 				'class' => 'w-100 h-auto',
