@@ -16,6 +16,11 @@
 .store-card__address {
 	gap: 6px;
 	margin-top: 6px;
+
+	& svg {
+		width: 13px;
+		height: 13px;
+	}
 }
 
 .store-card__title {
