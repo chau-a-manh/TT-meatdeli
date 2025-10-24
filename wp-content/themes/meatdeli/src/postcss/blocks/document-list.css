@@ -5,10 +5,14 @@
 }
 
 .document-list__footer-button {
-	background: var(--bs-gray-400);
-	border: 1px solid var(--bs-gray-500);
+	background: var(--bs-gray-300);
+	border: 1px solid var(--bs-gray-400);
+	transition: all 0.3s ease;
 
 	&:hover {
-		background: var(--bs-gray-500);
+		background: var(--bs-gray-400);
 	}
+}
+.document-list__title {
+	border-bottom: 1.5px solid #000;
 }
