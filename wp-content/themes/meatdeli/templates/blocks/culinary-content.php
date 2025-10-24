@@ -43,19 +43,23 @@ $rows = [
 		$info_items = [
 		[
 			'label' => __('Storage Temperature', 'meatdeli'),
-			'value' => $info['storage_temperature'] ?? ''
+			'value' => $info['storage_temperature'] ?? '',
+			'unit' => '°C',
 		],
 		[
 			'label' => __('Preparation Time', 'meatdeli'),
-			'value' => $info['preparation_time'] ?? ''
+			'value' => $info['preparation_time'] ?? '',
+			'unit' => 'min',
 		],
 		[
 			'label' => __('Cooking Time', 'meatdeli'),
-			'value' => $info['cooking_time'] ?? ''
+			'value' => $info['cooking_time'] ?? '',
+			'unit' => 'min',	
 		],
 		[
 			'label' => __('Servings', 'meatdeli'),
-			'value' => $info['servings'] ?? ''
+			'value' => $info['servings'] ?? '',
+			'unit' => 'people',
 		]
 		];
 
@@ -69,7 +73,8 @@ $rows = [
 				<?php if (!empty($item['value'])): ?>
 				<div class="col-6 col-sm-3 d-flex flex-column align-items-center py-2 <?php echo $index > 0 ? 'border-start border-light' : ''; ?>">
 					<small class="text-uppercase text-muted"><?php echo esc_html($item['label']); ?></small>
-					<div class="fs-5 fw-bold text-danger"><?php echo esc_html($item['value']); ?></div>
+ <div class=""><span class="fs-5 fw-bold text-danger"><?php echo esc_html($item['value']); ?></span> <span><?php echo esc_html($item['unit']); ?></span> </div>
+
 				</div>
 				<?php endif; ?>
 			<?php endforeach; ?>
