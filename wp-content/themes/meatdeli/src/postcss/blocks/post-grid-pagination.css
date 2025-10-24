@@ -1,0 +1,8 @@
+.post-grid-pagination {
+	gap: 10px;
+}
+
+.post-grid-pagination__btn {
+	padding-left: 10px;
+	padding-right: 10px;
+}
