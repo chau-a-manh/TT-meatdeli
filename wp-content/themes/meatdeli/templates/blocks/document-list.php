@@ -20,7 +20,7 @@ if ( !empty( $data['post_ids'] ) ) : ?>
 	<div class="<?php echo esc_attr( $_class ); ?>">
 		<div class="container document-list__container">
 			<?php if ( !empty( $data['title'] )): ?>
-				<div class="mb-2 mb-lg-4 text-center document-list__header">
+				<div class="mb-3 mb-lg-4 text-center document-list__header">
 					<h2 class="h4 d-inline-flex text-uppercase fw-bold m-0 border-bottom border-dark document-list__title"><?php echo esc_html($data['title']); ?></h2>
 				</div>
 			<?php endif; ?>
@@ -33,7 +33,7 @@ if ( !empty( $data['post_ids'] ) ) : ?>
 					</div>
 				<?php endforeach; ?>
 			</div>
-			<div class="mt-2 mt-lg-3 mb-2 text-center document-list__footer">
+			<div class="mt-2 mt-lg-3 mb-1 text-center document-list__footer">
 				<?php get_template_part('templates/core-blocks/button', null, [
 					'button_text' => __('Read more', 'meatdeli'),
 					'type' => 'gray',
