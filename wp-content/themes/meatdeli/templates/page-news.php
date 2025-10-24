@@ -11,16 +11,20 @@
 
 get_header();
 
-$blog_page_id = get_option('page_for_posts');
-
+$popular_posts =  get_field('popular_posts');
+$other_news =  get_field('other_news');
+$legal_information =  get_field('legal_information');
 get_template_part('templates/blocks/hero-banner', null, [
 	'class' => 'position-relative',
-	'title' => get_the_title($blog_page_id),
+	'title' => get_the_title(),
+  'image' => get_post_thumbnail_id(),
 	'title_tag' => 'h1',
 ]);
 
+
 get_template_part('templates/blocks/popular-posts', null, [
-	'class' => 'mb-3'
+	'class' => 'mb-3',
+  'title' => ''
 ]);
 
 $post_args = [
@@ -46,22 +50,10 @@ if ($post_query->have_posts() && $post_query->max_num_pages > 1):
 	]);
 endif;
 
-$document_args = [
-	'post_type' => 'document',
-	'posts_per_page' => 3,
-	'update_post_meta_cache' => false,
-	'update_post_term_cache' => false,
-	'fields' => 'ids'
-];
-
-$document_query = new WP_Query($document_args);
-
-if ( $document_query->have_posts() ) :
 	get_template_part('templates/blocks/document-list', null, [
 		'class' => 'bg-gray py-2 py-lg-4',
-		'title' => __('Legal Information', 'meatdeli'),
-		'post_ids' => $document_query->posts,
+		'title' => !empty($legal_information['title']) ? $legal_information['title'] : __('Legal Information', 'meatdeli'),
 	]);
-endif;
+
 
 get_footer();
