@@ -18,6 +18,8 @@ include_once get_theme_file_path('inc/helpers/template-tags.php');
 include_once get_theme_file_path('inc/helpers/debug.php');
 include_once get_theme_file_path('inc/helpers/navigation.php');
 include_once get_theme_file_path('inc/helpers/stores.php');
+include_once get_theme_file_path('inc/helpers/document.php');
+include_once get_theme_file_path('inc/helpers/posts.php');
 class Theme_Init
 {
   var $theme_version;
