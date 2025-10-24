@@ -17,7 +17,7 @@ $data = wp_parse_args($args, [
 $_class = 'culinary-grid';
 $_class .= !empty( $data['class'] ) ? esc_attr(' ' . $data['class']) : '';
 
-$_column_class = 'd-flex culinary-grid__col';
+$_column_class = 'col-12 col-md-2 col-lg-4 mt-2 culinary-grid__col';
 $_column_class .= !empty($data['column_class']) ? esc_attr(' ' . $data['column_class']) : '';
 
 if ( !empty( $data['post_ids'] ) ) : ?>
