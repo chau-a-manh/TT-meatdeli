@@ -44,22 +44,22 @@ $rows = [
 		[
 			'label' => __('Storage Temperature', 'meatdeli'),
 			'value' => $info['storage_temperature'] ?? '',
-			'unit' => '°C',
+			'unit' => __('°C', 'meatdeli'),
 		],
 		[
 			'label' => __('Preparation Time', 'meatdeli'),
 			'value' => $info['preparation_time'] ?? '',
-			'unit' => 'min',
+			'unit' => __('minutes', 'meatdeli'),
 		],
 		[
 			'label' => __('Cooking Time', 'meatdeli'),
 			'value' => $info['cooking_time'] ?? '',
-			'unit' => 'min',	
+			'unit' => __('minutes', 'meatdeli'),
 		],
 		[
 			'label' => __('Servings', 'meatdeli'),
 			'value' => $info['servings'] ?? '',
-			'unit' => 'people',
+			'unit' => __('people', 'meatdeli'),
 		]
 		];
 
