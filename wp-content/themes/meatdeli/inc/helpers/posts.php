@@ -36,7 +36,7 @@ function ajax_load_post_grid() {
   $total_pages = $query->max_num_pages;
 
   ob_start();
-  get_template_part('templates/blocks/pagination', '', [
+  get_template_part('templates/blocks/post-grid-pagination', '', [
     'paged'        => $paged,
     'total_pages'  => $total_pages,
   ]);
