@@ -38,8 +38,8 @@
 }
 
 .culinary-intro__border-divider {
-    position: absolute;
-    z-index: 11;
-    width: 45%;
-    top: 80%;
+	position: absolute;
+	z-index: 11;
+	width: 45%;
+	top: 80%;
 }
