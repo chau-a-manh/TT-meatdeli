@@ -16,7 +16,7 @@ get_template_part('templates/blocks/hero-image', null, [
   'title' => get_the_title(),
   'static_mobile_filename' => 'bg-culinary.png',
   'static_pc_filename' => 'bg-culinary.png',
-  'overlay_opacity' => 0.3,
+
 ]);
 
 get_template_part('templates/blocks/culinary-intro', null, [

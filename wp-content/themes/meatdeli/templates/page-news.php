@@ -15,13 +15,13 @@ $popular_posts = get_field('popular_posts');
 $other_news = get_field('other_news');
 $legal_information = get_field('legal_information');
 
-get_template_part('templates/blocks/hero-banner', null, [
-  'class' => 'position-relative',
+get_template_part('templates/blocks/hero-image', null, [
+  'class' => 'mb-2 mb-lg-4',
   'title' => get_the_title(),
-  'image' => get_post_thumbnail_id(),
-  'title_tag' => 'h1',
-]);
+  'static_mobile_filename' => 'bg-culinary.png',
+  'static_pc_filename' => 'bg-culinary.png',
 
+]);
 get_template_part('templates/blocks/popular-posts', null, [
   'class' => 'mb-3',
   'title' => !empty($popular_posts['title']) ? $popular_posts['title'] : __('Legal Information', 'meatdeli'),
