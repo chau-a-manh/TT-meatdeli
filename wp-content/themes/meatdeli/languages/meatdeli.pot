@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Meat Deli\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-10-27 09:17+0000\n"
+"POT-Creation-Date: 2025-10-27 10:21+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -51,7 +51,7 @@ msgstr ""
 msgid "Culinary"
 msgstr ""
 
-#: single.php:39
+#: single.php:26
 msgid "Culinary corner"
 msgstr ""
 
@@ -65,6 +65,10 @@ msgstr ""
 
 #: templates/blocks/document-item.php:30
 msgid "Download"
+msgstr ""
+
+#: templates/blocks/document-list.php:56
+msgid "Download more document"
 msgstr ""
 
 #: templates/blocks/section-stores.php:81
@@ -200,15 +204,11 @@ msgstr ""
 msgid "Primary Menu Footer"
 msgstr ""
 
-#: templates/blocks/document-list.php:56
-msgid "Read more"
-msgstr ""
-
 #: templates/single-culinary.php:59
 msgid "Related delicious foods"
 msgstr ""
 
-#: single.php:63
+#: single.php:50
 msgid "Related posts"
 msgstr ""
 
@@ -270,7 +270,7 @@ msgstr ""
 msgid "The unique theme for Meat Deli brand. Crafted by CODE TOT."
 msgstr ""
 
-#: templates/single-culinary.php:80
+#: templates/single-culinary.php:70
 msgid "View all"
 msgstr ""
 

@@ -3,9 +3,9 @@ msgstr ""
 "Project-Id-Version: Meat Deli\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-10-27 09:17+0000\n"
-"PO-Revision-Date: 2025-10-27 09:32+0000\n"
+"PO-Revision-Date: 2025-10-27 10:22+0000\n"
 "Last-Translator: \n"
-"Language-Team: Vietnamese\n"
+"Language-Team: Tiếng Việt\n"
 "Language: vi\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "MIME-Version: 1.0\n"
@@ -50,7 +50,7 @@ msgstr "Thời gian nấu"
 msgid "Culinary"
 msgstr "Góc ẩm thực"
 
-#: single.php:39
+#: single.php:26
 msgid "Culinary corner"
 msgstr "Góc ẩm thực"
 
@@ -65,6 +65,10 @@ msgstr "Cách tôi bao xa"
 #: templates/blocks/document-item.php:30
 msgid "Download"
 msgstr ""
+
+#: templates/blocks/document-list.php:56
+msgid "Download more document"
+msgstr "Tải thêm báo giá khác"
 
 #: templates/blocks/section-stores.php:81
 #: templates/blocks/section-stores.php:82
@@ -199,16 +203,12 @@ msgstr ""
 msgid "Primary Menu Footer"
 msgstr ""
 
-#: templates/blocks/document-list.php:56
-msgid "Read more"
-msgstr "Đọc thêm"
-
 #: templates/single-culinary.php:59
 msgid "Related delicious foods"
 msgstr ""
 "Món ngon khác\n"
 
-#: single.php:63
+#: single.php:50
 msgid "Related posts"
 msgstr "Tin tức liên quan"
 
@@ -270,7 +270,7 @@ msgstr "Câu chuyện"
 msgid "The unique theme for Meat Deli brand. Crafted by CODE TOT."
 msgstr ""
 
-#: templates/single-culinary.php:80
+#: templates/single-culinary.php:70
 msgid "View all"
 msgstr "Xem tất cả"
 
