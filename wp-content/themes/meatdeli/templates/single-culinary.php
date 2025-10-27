@@ -13,12 +13,17 @@ $current_post_id = get_the_ID();
 ?>
 <div class="layout layout--single-culinary">
 	<?php
-	$parent_page = get_page_by_path('goc-am-thuc');
-	$parent_title = !empty($parent_page) ? $parent_page->post_title : get_the_title();
+	$page_culinaries_id = get_field('page_culinaries', 'option');
+
+	if (!empty($page_culinaries_id)) {
+		$title = get_the_title($page_culinaries_id);
+	} else {
+		$title = __('Culinary corner', 'meatdeli');
+	}
 
 	get_template_part('templates/blocks/hero-image', null, [
 		'class' => 'mb-2 mb-lg-4',
-		'title' => $parent_title,
+		'title' => $title,
 		'static_mobile_filename' => 'bg-culinary.png',
 		'static_pc_filename' => 'bg-culinary.png',
 	]);
