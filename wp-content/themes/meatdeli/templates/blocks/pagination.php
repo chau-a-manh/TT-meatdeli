@@ -8,33 +8,51 @@
  */
 
 $data = wp_parse_args($args, [
-	'class' => '',
-	'paged' => get_query_var('paged') ? get_query_var('paged') : 1,
-	'post_query' => null,
-	'base' => '',
-	'format' => ''
+  'class' => '',
+  'paged' => 1,
+  'total_pages' => '',
 ]);
 
-$big = 999999999;
-
-$_class = 'pagination';
+$_class = 'd-flex align-items-center justify-content-center pagination';
 $_class .= !empty($data['class']) ? esc_attr(' ' . $data['class']) : '';
+$paged = (int) $data['paged'];
+$total_pages = (int) $data['total_pages'];
 
-if ($data['post_query']->have_posts() && $data['post_query']->max_num_pages > 1): ?>
-	<div class="<?php echo esc_attr($_class); ?>">
-		<div class="container">
-			<div class="d-flex align-items-center justify-content-center pagination__block">
-				<?php
-				echo paginate_links([
-					'base' => !empty($data['base']) ? $data['base'] : str_replace($big, '%#%', esc_url(get_pagenum_link($big))),
-					'format' => !empty($data['format']) ? $data['format'] : 'page/%#%/',
-					'current' => max(1, $data['paged']),
-					'total' => $data['post_query']->max_num_pages,
-					'prev_text' => __('Previous page', 'meatdeli'),
-					'next_text' => __('Next page', 'meatdeli')
-				]);
-				?>
-			</div>
-		</div>
-	</div>
-<?php endif;
+if ($total_pages > 1): ?>
+  <div class="<?php echo esc_attr($_class); ?>">
+      <?php if ($paged > 1): ?>
+        <button class="btn btn-sm btn-outline-dark  js-page-number pagination__btn fw-bold" data-page="<?php echo $paged - 1; ?>">
+          <?php echo __('Prev page', 'meatdeli'); ?>
+        </button>
+      <?php endif; ?>
+      <?php
+      $range = 2;
+      $start = $paged - $range;
+      $end = $paged + $range;
+      if ($start < 1) {
+        $end += (1 - $start);
+        $start = 1;
+      }
+      if ($end > $total_pages) {
+        $start -= ($end - $total_pages);
+        $end = $total_pages;
+      }
+      if ($start < 1) {
+        $start = 1;
+      }
+      for ($i = $start; $i <= $end; $i++):
+        $is_current = ($i === $paged);
+      ?>
+        <button
+          class="btn fw-bold btn-sm pagination__btn js-page-number<?php echo $is_current ? ' btn-danger pe-none' : ' btn-outline-dark'; ?>"
+          data-page="<?php echo $i; ?>">
+          <?php echo $i; ?>
+        </button>
+      <?php endfor; ?>
+      <?php if ($paged < $total_pages): ?>
+        <button class="btn btn-sm btn-outline-dark js-page-number pagination__btn fw-bold" data-page="<?php echo $paged + 1; ?>">
+          <?php echo __('Next page', 'meatdeli'); ?>
+        </button>
+      <?php endif; ?>
+  </div>
+<?php endif; ?>

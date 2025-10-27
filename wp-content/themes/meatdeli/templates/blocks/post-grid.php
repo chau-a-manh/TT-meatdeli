@@ -56,7 +56,7 @@ $total_pages = $post_query->max_num_pages;
         <div class="post-grid__pagination js-post-grid-pagination" data-current-page="<?php echo $paged; ?>"
           data-total-pages="<?php echo $total_pages; ?>" data-posts-per-page="<?php echo $posts_per_page; ?>"
           data-category="<?php echo implode(',', $category_ids); ?>">
-          <?php get_template_part('templates/blocks/post-grid-pagination', '', [
+          <?php get_template_part('templates/blocks/pagination', '', [
               'paged' => $paged,
               'total_pages' => $total_pages,
           ]); ?>
