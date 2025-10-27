@@ -22,6 +22,15 @@ if ( !empty( $data['title'] ) || !empty( $data['image_left_filename'] ) || !empt
 	<div class="<?php echo esc_attr($_class); ?>">
 		<div class="container culinary-content__container">
 			<div class="position-relative d-flex align-items-center justify-content-center culinary-intro__content">
+				<?php
+				if ( !empty( $data['image_line_filename'] ) ) :
+                    get_template_part('templates/core-blocks/responsive-static-image', null, [
+                        'class' => 'd-lg-flex culinary-intro__border-divider',
+                        'static_mobile_filename' => $data['image_line_filename'],
+                        'alt' => 'Decorative divider line'
+                    ]);
+                endif;
+				?>
 
 				<?php
 

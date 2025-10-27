@@ -20,10 +20,11 @@ get_template_part('templates/blocks/hero-image', null, [
 ]);
 
 get_template_part('templates/blocks/culinary-intro', null, [
-  'class' => 'mb-2 mb-lg-4',
-  'title' => 'MEATDeli',
-  'image_left_filename' => 'imgleft.png',
-  'image_right_filename' => 'imgright.png'
+	'class' => 'mb-2 mb-lg-4',
+	'title' => 'MEATDeli',
+	'image_left_filename' => 'imgleft.png',
+  'image_right_filename' => 'imgright.png',
+	'image_line_filename' => 'line.png'
 ]);
 
 $latest_culinary = get_posts([
