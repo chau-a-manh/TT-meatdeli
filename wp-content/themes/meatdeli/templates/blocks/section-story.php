@@ -3,7 +3,7 @@
 /**
  * Block: Section story
  *
- * 
+ *
  * */
 
 $data = wp_parse_args($args, [
@@ -20,10 +20,10 @@ $class = 'section-story position-relative overflow-hidden';
 $class .= !empty($data['class']) ? ' ' . $data['class'] : '';
 $site_logo = get_field('site_logo', 'option');
 ?>
-<div class="<?php echo esc_html($class); ?>">
+<div class="<?php echo esc_html($class); ?>" data-block="section-hero-parallax">
   <?php if (!empty($data['image'])):
     echo wp_get_attachment_image($data['image'], 'full', null, [
-      'class' => !empty($data['image_mobile']) ? 'd-none d-md-block pe-none position-absolute w-100 h-100 top-0 left-0 start-0 section-story__image section-story__image--pc' : 'pe-none position-absolute w-100 h-auto top-0 left-0 section-story__image--pc',
+      'class' => !empty($data['image_mobile']) ? ' img-parallax d-none d-md-block pe-none position-absolute top-0 start-50 translate-middle-x w-100 h-100 object-fit-cover img-parallax section-story__image section-story__image--pc' : 'pe-none position-absolute top-0 start-50 translate-middle-x w-100 h-100 object-fit-cover section-story__image--pc img-parallax',
     ]);
 
     ?>
