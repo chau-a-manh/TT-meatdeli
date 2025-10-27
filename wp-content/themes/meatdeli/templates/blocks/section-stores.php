@@ -77,7 +77,8 @@ $class .= !empty($data['class']) ? ' ' . $data['class'] : '';
           <p class="my-2 text-center text-uppercase fw-bold"><?php echo __('Or type to search', 'meatdeli'); ?></p>
           <form action="" class="section-stores__search-form border-bottom border-2 border-red js-search-form">
             <div class="input-group border-bottom border-1 border-light d-flex">
-              <input type="text" class="form-control flex-fill border-0 bg-transparent" placeholder="<?php echo __('Enter your address', 'meatdeli'); ?>"
+              <input type="text" class="form-control flex-fill border-0 bg-transparent"
+                placeholder="<?php echo __('Enter your address', 'meatdeli'); ?>"
                 aria-label="<?php echo __('Enter your address', 'meatdeli'); ?>" aria-describedby="button-addon2">
               <button class="btn border-0 px-0" type="submit"
                 id="button-addon2"><?php echo meatdeli_get_svg_icon('search'); ?> </button>
@@ -96,7 +97,8 @@ $class .= !empty($data['class']) ? ' ' . $data['class'] : '';
                 <?php echo __('Distance from me', 'meatdeli'); ?>
               </div>
             </div>
-            <div id="store-results" class="p-1 pb-0 d-flex flex-column gap-1 section-stores__list-content js-store-list"></div>
+            <div id="store-results"
+              class="p-1 pb-0 d-flex flex-column gap-1 section-stores__list-content js-store-list"></div>
           </div>
         </div>
       </div>

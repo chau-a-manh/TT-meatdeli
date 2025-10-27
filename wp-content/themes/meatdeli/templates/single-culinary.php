@@ -60,25 +60,15 @@ $current_post_id = get_the_ID();
 			'post_ids' => $related_post_query->posts
 		]);
 
-		$landing_pages_args = array(
-			'post_type' => 'page',
-			'post_status' => 'publish',
-			'fields' => 'ids',
-			'meta_key'  => '_wp_page_template',
-			'meta_value' => 'templates/page-culinary.php'
-		);
+    $page_culinaries_id = get_field('page_culinaries', 'option');
 
-		$landing_pages_query = new WP_Query($landing_pages_args);
-		$landing_page_id = $landing_pages_query->have_posts() ? $landing_pages_query->posts[0] : null;
-		$landing_page_url = !empty($landing_page_id) ? get_permalink($landing_page) : null;
-
-		if (!empty($landing_page_url)) : ?>
+		if (!empty($page_culinaries_id)) : ?>
 			<div class="my-2 mb-lg-4 text-center">
 				<div class="container">
 					<?php get_template_part('templates/core-blocks/button', null, [
 						'class' => 'rounded-2 px',
 						'button_text' => __('View all', 'meatdeli'),
-						'button_url' => $landing_page_url,
+						'button_url' => get_permalink($page_culinaries_id),
 						'type' => 'primary'
 					]); ?>
 				</div>

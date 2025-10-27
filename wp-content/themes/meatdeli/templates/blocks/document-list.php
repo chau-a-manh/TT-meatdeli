@@ -53,7 +53,7 @@ if ($document_query->have_posts()): ?>
       <?php if ($total_posts > $post_per_page): ?>
         <div class="mt-2 mt-lg-3 mb-2 text-center document-list__footer js-document-list-footer">
           <?php get_template_part('templates/core-blocks/button', null, [
-            'button_text' => __('Read more', 'meatdeli'),
+            'button_text' => __('Download more document', 'meatdeli'),
             'type' => 'gray',
             'class' => 'fs-14 btn-sm document-list__footer-button js-load-more-button'
           ]); ?>

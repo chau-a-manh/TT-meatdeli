@@ -1,0 +1,279 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Meat Deli\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-10-27 10:21+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: \n"
+"Language: \n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Loco https://localise.biz/\n"
+"X-Loco-Version: 2.8.0; wp-6.8.3; php-8.1.10\n"
+"X-Domain: meatdeli"
+
+#: templates/blocks/filter-culinary.php:47
+msgid "-- Select Dish --"
+msgstr ""
+
+#: templates/blocks/filter-culinary.php:30
+msgid "-- Select meat --"
+msgstr ""
+
+#: templates/page-culinary.php:55
+msgid "All"
+msgstr ""
+
+#. Author of the theme
+msgid "CODE TOT JSC"
+msgstr ""
+
+#: templates/blocks/culinary-content.php:20
+msgid "Cooking Steps"
+msgstr ""
+
+#: templates/blocks/culinary-big-card.php:26
+#: templates/blocks/culinary-card.php:28
+#: templates/blocks/culinary-content.php:56
+msgid "Cooking Time"
+msgstr ""
+
+#: templates/blocks/culinary-card.php:40
+msgid "Cooking time"
+msgstr ""
+
+#. Name of the template
+#: templates/page-culinary.php:3
+msgid "Culinary"
+msgstr ""
+
+#: single.php:26
+msgid "Culinary corner"
+msgstr ""
+
+#: templates/blocks/site-footer.php:73
+msgid "Customer care"
+msgstr ""
+
+#: templates/blocks/section-stores.php:97
+msgid "Distance from me"
+msgstr ""
+
+#: templates/blocks/document-item.php:30
+msgid "Download"
+msgstr ""
+
+#: templates/blocks/document-list.php:56
+msgid "Download more document"
+msgstr ""
+
+#: templates/blocks/section-stores.php:81
+#: templates/blocks/section-stores.php:82
+msgid "Enter your address"
+msgstr ""
+
+#: templates/blocks/site-footer.php:83
+msgid "Follow us"
+msgstr ""
+
+#. Name of the template
+#: templates/page-home.php:3
+msgid "Home"
+msgstr ""
+
+#: templates/blocks/site-header.php:167
+msgid "Hotline:"
+msgstr ""
+
+#. Author URI of the theme
+msgid "https://codetot.com"
+msgstr ""
+
+#: templates/blocks/culinary-content.php:18
+msgid "Ingredients"
+msgstr ""
+
+#: templates/blocks/culinary-big-card.php:42
+msgid "Latest delicious dishes"
+msgstr ""
+
+#: templates/page-news.php:27 templates/page-news.php:40
+msgid "Legal Information"
+msgstr ""
+
+#: templates/blocks/section-stores.php:11
+msgid "List of our stores"
+msgstr ""
+
+#: templates/blocks/section-stores.php:94
+msgid "Locations"
+msgstr ""
+
+#. Name of the theme
+msgid "Meat Deli"
+msgstr ""
+
+#: templates/blocks/culinary-big-card.php:23
+#: templates/blocks/culinary-big-card.php:28
+#: templates/blocks/culinary-card.php:25 templates/blocks/culinary-card.php:30
+#: templates/blocks/culinary-content.php:53
+#: templates/blocks/culinary-content.php:58
+msgid "minutes"
+msgstr ""
+
+#: inc/class-theme-init.php:135
+msgid "Mobile Menu"
+msgstr ""
+
+#: templates/blocks/section-stores.php:72
+msgid "Near me"
+msgstr ""
+
+#. Name of the template
+#: templates/page-news.php:3
+msgid "News"
+msgstr ""
+
+#: templates/blocks/pagination.php:54
+msgid "Next page"
+msgstr ""
+
+#: templates/blocks/culinary-grid.php:57
+msgid "No dishes available at the moment"
+msgstr ""
+
+#: inc/helpers/stores.php:205
+msgid "No search keyword provided"
+msgstr ""
+
+#: inc/helpers/stores.php:56 inc/helpers/stores.php:146
+msgid "No stores available in this area."
+msgstr ""
+
+#: inc/helpers/stores.php:261
+msgid "No stores match your search."
+msgstr ""
+
+#: templates/blocks/section-stores.php:77
+msgid "Or type to search"
+msgstr ""
+
+#: templates/page-culinary.php:141 templates/blocks/culinary-grid.php:11
+msgid "Other delicious dishes"
+msgstr ""
+
+#: index.php:13 templates/page-news.php:33
+msgid "Other news"
+msgstr ""
+
+#: templates/blocks/culinary-content.php:63
+msgid "people"
+msgstr ""
+
+#: templates/content.php:19
+msgid "Posted on "
+msgstr ""
+
+#: templates/blocks/culinary-content.php:19
+msgid "Preparation Steps"
+msgstr ""
+
+#: templates/blocks/culinary-big-card.php:21
+#: templates/blocks/culinary-card.php:23
+#: templates/blocks/culinary-content.php:51
+msgid "Preparation Time"
+msgstr ""
+
+#: templates/blocks/culinary-card.php:36
+msgid "Preparation time"
+msgstr ""
+
+#: templates/blocks/pagination.php:25
+msgid "Prev page"
+msgstr ""
+
+#: inc/class-theme-init.php:133
+msgid "Primary Menu"
+msgstr ""
+
+#: inc/class-theme-init.php:136
+msgid "Primary Menu Footer"
+msgstr ""
+
+#: templates/single-culinary.php:59
+msgid "Related delicious foods"
+msgstr ""
+
+#: single.php:50
+msgid "Related posts"
+msgstr ""
+
+#: inc/class-theme-init.php:134
+msgid "Secondary Menu"
+msgstr ""
+
+#: inc/class-theme-init.php:137
+msgid "Secondary Menu Footer"
+msgstr ""
+
+#: templates/blocks/culinary-big-card.php:66
+msgid "See cooking instructions"
+msgstr ""
+
+#: templates/blocks/section-stores.php:45
+msgid "Select City"
+msgstr ""
+
+#: templates/blocks/filter-section.php:32
+msgid "Select dish"
+msgstr ""
+
+#: templates/blocks/section-stores.php:63
+msgid "Select District"
+msgstr ""
+
+#: templates/blocks/filter-section.php:28
+msgid "Select meat"
+msgstr ""
+
+#: templates/blocks/culinary-content.php:21
+msgid "Serving Suggestions"
+msgstr ""
+
+#: templates/blocks/culinary-content.php:61
+msgid "Servings"
+msgstr ""
+
+#: header.php:24
+msgid "Skip to content"
+msgstr ""
+
+#: templates/blocks/culinary-content.php:46
+msgid "Storage Temperature"
+msgstr ""
+
+#. Name of the template
+#: templates/page-stores.php:3
+msgid "Stores"
+msgstr ""
+
+#. Name of the template
+#: templates/page-story.php:3
+msgid "Story"
+msgstr ""
+
+#. Description of the theme
+msgid "The unique theme for Meat Deli brand. Crafted by CODE TOT."
+msgstr ""
+
+#: templates/single-culinary.php:70
+msgid "View all"
+msgstr ""
+
+#: templates/blocks/culinary-content.php:48
+msgid "°C"
+msgstr ""

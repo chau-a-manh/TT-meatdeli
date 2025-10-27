@@ -31,17 +31,6 @@ $info_items = [
   ],
 ];
 
-$post_metas = [
-  [
-    'label' => __('Preparation time', 'meatdeli'),
-    'value' => $preparation_time
-  ],
-  [
-    'label' => __('Cooking time', 'meatdeli'),
-    'value' => $cooking_time
-  ]
-];
-
 $_class = 'position-relative culinary-card';
 $_class .= !empty($data['class']) ? esc_attr(' ' . $data['class']) : '';
 
