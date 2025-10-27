@@ -21,7 +21,6 @@ $current_post_id = get_the_ID();
 		'title' => $parent_title,
 		'static_mobile_filename' => 'bg-culinary.png',
 		'static_pc_filename' => 'bg-culinary.png',
-		'overlay_opacity' => 0.3,
 	]);
 	?>
 	<div class="layout__main">
