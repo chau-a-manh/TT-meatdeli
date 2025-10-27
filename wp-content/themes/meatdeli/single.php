@@ -58,11 +58,16 @@ if ('post' === get_post_type()) {
   $image_html = ob_get_clean();
 }
 
-get_template_part('templates/blocks/hero-banner', null, [
-  'class' => 'position-relative',
-  'title' => $title,
-  'image_html' => $image_html,
-]);
+
+	$parent_page = get_page_by_path('tin-tuc');
+	$parent_title = !empty($parent_page) ? $parent_page->post_title : get_the_title();
+
+	get_template_part('templates/blocks/hero-image', null, [
+		'class' => 'mb-2 mb-lg-4',
+		'title' => $parent_title,
+		'static_mobile_filename' => 'banner.png',
+		'static_pc_filename' => 'banner.png',
+	]);
 
 while (have_posts()):
   the_post();
