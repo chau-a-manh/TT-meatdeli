@@ -20,7 +20,6 @@ get_template_part('templates/blocks/hero-image', null, [
   'title' => get_the_title(),
   'static_mobile_filename' => 'banner.png',
   'static_pc_filename' => 'banner.png',
-
 ]);
 get_template_part('templates/blocks/popular-posts', null, [
   'class' => 'mb-3',
