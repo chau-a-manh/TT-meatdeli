@@ -18,8 +18,8 @@ $legal_information = get_field('legal_information');
 get_template_part('templates/blocks/hero-image', null, [
   'class' => 'mb-2 mb-lg-4',
   'title' => get_the_title(),
-  'static_mobile_filename' => 'bg-culinary.png',
-  'static_pc_filename' => 'bg-culinary.png',
+  'static_mobile_filename' => 'banner.png',
+  'static_pc_filename' => 'banner.png',
 
 ]);
 get_template_part('templates/blocks/popular-posts', null, [
