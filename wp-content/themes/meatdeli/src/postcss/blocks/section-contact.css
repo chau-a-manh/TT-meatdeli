@@ -1,0 +1,12 @@
+.section-contact__icon {
+	margin-top: 2px;
+	width: 26px !important;
+	height: 26px !important;
+	margin-right: 10px;
+	flex: 0 0 26px;
+
+	& svg {
+		width: 16px !important;
+		height: 16px !important;
+	}
+}

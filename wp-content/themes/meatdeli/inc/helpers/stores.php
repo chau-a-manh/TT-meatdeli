@@ -191,6 +191,97 @@ function theme_handle_change_district()
   ]);
 }
 
+add_action('wp_ajax_find_store', 'find_store');
+add_action('wp_ajax_nopriv_find_store', 'find_store');
+
+function find_store() {
+  check_ajax_referer('meatdeli-theme-nonce', 'nonce');
+
+  $keyword = sanitize_text_field($_POST['keyword'] ?? '');
+  $user_lat = floatval($_POST['lat'] ?? 0);
+  $user_lng = floatval($_POST['lng'] ?? 0);
+
+  if (empty($keyword)) {
+    wp_send_json_error(['message' => __('No search keyword provided', 'meatdeli')]);
+  }
+
+  $keyword = strtolower(remove_accents($keyword));
+  $keywords = array_filter(explode(' ', $keyword));
+
+  $stores = get_posts([
+    'post_type' => 'meatdeli_store',
+    'posts_per_page' => -1,
+    'post_status' => 'publish',
+  ]);
+
+  $matches = [];
+
+  foreach ($stores as $store) {
+    $address = get_field('address', $store->ID);
+    $store_lat = get_field('latitude', $store->ID);
+    $store_lng = get_field('longitude', $store->ID);
+    if (!$address) continue;
+
+    $plain = strtolower(remove_accents($address));
+
+    // Đếm số từ trùng khớp trong địa chỉ
+    $score = 0;
+    foreach ($keywords as $word) {
+      if (strpos($plain, $word) !== false) {
+        $score++;
+      }
+    }
+
+    if ($score > 0) {
+      // Nếu có vị trí người dùng thì tính khoảng cách
+      $distance = null;
+      $distance_value = 999999;
+
+      if ($user_lat && $user_lng && $store_lat && $store_lng) {
+        $distance = calculate_distance($user_lat, $user_lng, $store_lat, $store_lng, 'auto');
+        $distance_value = floatval(str_replace([' km', ' m'], '', $distance));
+      }
+
+      $matches[] = [
+        'id' => $store->ID,
+        'score' => $score,
+        'distance' => $distance,
+        'distance_value' => $distance_value,
+      ];
+    }
+  }
+
+  usort($matches, function ($a, $b) {
+    if ($a['score'] === $b['score']) {
+      return $a['distance_value'] <=> $b['distance_value'];
+    }
+    return $b['score'] <=> $a['score'];
+  });
+
+  $store_html = __('No stores match your search.', 'meatdeli');
+  $store_count = 0;
+
+  if (!empty($matches)) {
+    $store_count = count($matches);
+
+    ob_start();
+    foreach ($matches as $store) {
+      get_template_part('templates/blocks/store-card', null, [
+        'post_id'   => $store['id'],
+        'user_lat'  => $user_lat,
+        'user_lng'  => $user_lng,
+        'distance'  => $store['distance'],
+      ]);
+    }
+    $store_html = ob_get_clean();
+  }
+
+  wp_send_json_success([
+    'stores_html' => $store_html,
+    'count' => $store_count,
+  ]);
+}
+
 add_action('acf/save_post', function ($post_id) {
   if (get_post_type($post_id) !== 'meatdeli_store') {
     return;

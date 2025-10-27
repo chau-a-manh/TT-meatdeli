@@ -108,15 +108,12 @@ function meatdeli_get_svg_icon($name)
     case 'clock':
       $value = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-clock"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M12 7v5l3 3" /></svg>';
       break;
-
 		case 'document':
-			$value = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2" /><path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z" /><path d="M9 12h6" /><path d="M9 16h6" /></svg>';
+			$value = '<svg id="List-File--Streamline-Atlas" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -0.5 16 16" height="16" width="16"><desc>List File Streamline Icon: https://streamlinehq.com</desc><defs></defs><path d="m11.08125 6.90625 -4.7749999999999995 0" fill="none" stroke="#bd0505ff" stroke-miterlimit="10" stroke-width="1"></path><path d="m11.08125 9.2875 -4.7749999999999995 0" fill="none" stroke="#bd0505ff" stroke-miterlimit="10" stroke-width="1"></path><path d="m11.08125 11.675 -4.7749999999999995 0" fill="none" stroke="#bd0505ff" stroke-miterlimit="10" stroke-width="1"></path><path d="m12.86875 3.9187499999999997 0 10.14375 -10.7375 0 0 -13.125 7.75625 0 2.9812499999999997 2.9812499999999997z" fill="none" stroke="#bd0505ff" stroke-miterlimit="10" stroke-width="1"></path><path d="m12.86875 3.9187499999999997 0 0.6 -3.5812500000000003 0 0 -3.5812500000000003 0.6 0 2.9812499999999997 2.9812499999999997z" fill="none" stroke="#bd0505ff" stroke-miterlimit="10" stroke-width="1"></path><path d="m3.9187499999999997 6.90625 1.1937499999999999 0" fill="none" stroke="#bd0505ff" stroke-miterlimit="10" stroke-width="1"></path><path d="m3.9187499999999997 9.2875 1.1937499999999999 0" fill="none" stroke="#bd0505ff" stroke-miterlimit="10" stroke-width="1"></path><path d="m3.9187499999999997 11.675 1.1937499999999999 0" fill="none" stroke="#bd0505ff" stroke-miterlimit="10" stroke-width="1"></path></svg>';
 			break;
-
 		case 'download':
-			$value = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" /><path d="M7 11l5 5l5 -5" /><path d="M12 4l0 12" /></svg>';
+			$value = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="Download--Streamline-Block-Free" height="16" width="16"><desc>Download Streamline Icon: https://streamlinehq.com</desc><path fill="#000000" d="M11 0H5v4H1l7 7 7 -7h-4V0Z" stroke-width="1"></path><path fill="#000000" d="M16 13v3H0v-3h16Z" stroke-width="1"></path></svg>';
 			break;
-
   endswitch;
 
   return $value;

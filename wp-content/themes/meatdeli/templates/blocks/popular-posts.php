@@ -3,25 +3,24 @@
 $data = wp_parse_args($args, [
   'class' => '',
   'title' => '',
+  'category' => '',
+  'posts_per_page' => 3
 ]);
 
 $class = 'mt-2 position-relative overflow-hidden popular-posts';
 $class .= !empty($data['class']) ? ' ' . $data['class'] : '';
 $title = $data['title'];
+$posts_per_page =  !empty($data['posts_per_page']) ? $data['posts_per_page']: 3;
+$category_ids = $data['category'];
 
-if (empty($title)) {
-  $title = __('Popular posts', 'meatdeli');
-}
-$popular_category = get_field('popular_category', 'option');
-
-if (!empty($popular_category)):
-  if (!is_array($popular_category)) {
-    $popular_category = [$popular_category];
+if (!empty($category_ids)):
+  if (!is_array($category_ids)) {
+    $category_ids = [$category_ids];
   }
 
   $popular_posts = new WP_Query([
     'post_type' => 'post',
-    'posts_per_page' => 3,
+    'posts_per_page' => $posts_per_page,
     'order' => 'DESC',
     'category__in' => $category_ids,
   ]);
@@ -29,7 +28,9 @@ if (!empty($popular_category)):
   if ($popular_posts->have_posts()): ?>
     <section class="<?php echo esc_html($class); ?>">
       <div class="container">
+        <?php if (!empty($title )) :?>
         <h2 class="text-center section-title popular-posts__title"><?php echo esc_html($title); ?></h2>
+        <?php endif; ?>
         <div class="mt-2 popular-posts__main">
           <?php while ($popular_posts->have_posts()):
             $popular_posts->the_post(); ?>
@@ -55,5 +56,4 @@ if (!empty($popular_category)):
     </section>
     <?php wp_reset_postdata(); ?>
   <?php endif;
-
 endif;

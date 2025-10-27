@@ -18,10 +18,6 @@
 	}
 }
 
-.section-stores__image {
-	object-position: bottom;
-}
-
 .section-stores__search-form {
 	& input {
 		&:focus-visible {
