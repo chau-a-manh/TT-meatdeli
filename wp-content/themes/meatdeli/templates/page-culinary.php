@@ -16,15 +16,14 @@ get_template_part('templates/blocks/hero-image', null, [
   'title' => get_the_title(),
   'static_mobile_filename' => 'bg-culinary.png',
   'static_pc_filename' => 'bg-culinary.png',
-
 ]);
 
 get_template_part('templates/blocks/culinary-intro', null, [
-	'class' => 'mb-2 mb-lg-4',
-	'title' => 'MEATDeli',
-	'image_left_filename' => 'imgleft.png',
+  'class' => 'mb-2 mb-lg-4',
+  'title' => 'MEATDeli',
+  'image_left_filename' => 'imgleft.png',
   'image_right_filename' => 'imgright.png',
-	'image_line_filename' => 'line.png'
+  'image_line_filename' => 'line.png'
 ]);
 
 $latest_culinary = get_posts([
@@ -46,14 +45,12 @@ $post_args = [
 
 if (!empty($latest_culinary)):
   $post_args['post_not_in'] = [$latest_culinary[0]];
-  ?>
 
-  <?php get_template_part('templates/blocks/culinary-big-card', null, [
+  get_template_part('templates/blocks/culinary-big-card', null, [
     'class' => 'mt-2',
     'post_id' => $latest_culinary[0]
-  ]); ?>
-
-<?php endif;
+  ]);
+endif;
 
 $option_all_label = __('All', 'meatdeli');
 $option_all_value = sanitize_title($option_all_label);
@@ -80,7 +77,6 @@ $meat_options = [
     'value' => $option_all_value
   ]
 ];
-
 
 $dish_terms = get_terms([
   'taxonomy' => 'dish',
@@ -110,9 +106,9 @@ foreach ($dish_terms as $term) {
 get_template_part('templates/blocks/filter-culinary', null, [
   'class' => 'my-2 mt-3',
   'dish_options' => $dish_options,
-  'dish_active' => (!empty($dish_active) && $dish_active !== $option_all_value ) ? $dish_active : '',
+  'dish_active' => (!empty($dish_active) && $dish_active !== $option_all_value) ? $dish_active : '',
   'meat_options' => $meat_options,
-  'meat_active' =>(!empty($meat_active) && $meat_active !== $option_all_value )? $meat_active : '',
+  'meat_active' => (!empty($meat_active) && $meat_active !== $option_all_value) ? $meat_active : '',
   'permalink' => get_permalink(get_the_ID())
 ]);
 
@@ -138,22 +134,17 @@ if (!empty($tax_query)) {
   $post_args['tax_query'] = array_merge(['relation' => 'AND'], $tax_query);
 }
 
-
 $post_query = new WP_Query($post_args);
-
 
 get_template_part('templates/blocks/culinary-grid', null, [
   'class' => 'my-2',
   'title' => __('Other delicious dishes', 'meatdeli'),
-  'meat' =>(!empty($meat_active) && $meat_active !== $option_all_value )? $meat_active : '',
-  'dish' =>(!empty($dish_active) && $dish_active !== $option_all_value) ? $dish_active : '',
+  'meat' => (!empty($meat_active) && $meat_active !== $option_all_value) ? $meat_active : '',
+  'dish' => (!empty($dish_active) && $dish_active !== $option_all_value) ? $dish_active : '',
   'posts_per_page' => $posts_per_page,
   'post_not_in' => !empty($latest_culinary) ? $latest_culinary[0] : '',
   'post_ids' => $post_query->have_posts() && $post_query->posts > 1 ? $post_query->posts : [],
   'total_pages' => $post_query->max_num_pages
 ]);
-
-
-
 
 get_footer();
