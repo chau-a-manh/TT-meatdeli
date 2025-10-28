@@ -1,0 +1,6 @@
+.banner-video {
+	& * {
+		margin: 0;
+		line-height: 1;
+	}
+}

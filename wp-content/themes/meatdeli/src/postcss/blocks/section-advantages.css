@@ -1,0 +1,22 @@
+.section-advantages {
+	padding-top: 0;
+	@media (--lg) {
+		padding-top: 120px;
+	}
+}
+
+.section-advantages__header-image {
+	max-width: calc(100% * 700 / 1440);
+}
+
+.section-advantages__item-content {
+	& > * {
+		line-height: 1;
+		margin-bottom: 10px;
+	}
+
+	& svg {
+		width: 36px;
+		height: 36px;
+	}
+}
