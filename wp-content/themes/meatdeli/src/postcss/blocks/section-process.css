@@ -1,0 +1,36 @@
+.section-process {
+	padding: 10px 0 40px;
+
+	@media (--md) {
+		padding-top: 50px;
+	}
+
+	@media (--xxl) {
+		padding-top: 80px;
+	}
+}
+
+.section-process__header-image {
+	max-width: calc(100% * 700 / 1440);
+}
+
+.section-process__video-wrapper {
+	margin-top: 20px;
+}
+
+.section-process__video {
+	max-width: calc(100% * 790 / 1440);
+	border-radius: 5px;
+
+	@media (--md) {
+		border-radius: 15px;
+	}
+}
+
+.section-process__step-description {
+	font-weight: 600;
+	& b,
+	& strong {
+		font-size: 28px;
+	}
+}

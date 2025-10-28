@@ -224,7 +224,6 @@ function find_store() {
 
     $plain = strtolower(remove_accents($address));
 
-    // Đếm số từ trùng khớp trong địa chỉ
     $score = 0;
     foreach ($keywords as $word) {
       if (strpos($plain, $word) !== false) {
@@ -233,7 +232,6 @@ function find_store() {
     }
 
     if ($score > 0) {
-      // Nếu có vị trí người dùng thì tính khoảng cách
       $distance = null;
       $distance_value = 999999;
 

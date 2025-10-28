@@ -3,7 +3,7 @@
 /**
  * Block: Hero Banner
  *
- * 
+ *
  * */
 
 $data = wp_parse_args($args, [
@@ -33,7 +33,6 @@ $title = $data['title'];
   <div
     class="d-flex justify-content-center align-items-center text-white position-absolute top-0 start-0 bottom-0 end-0 hero-banner__inner">
     <?php echo '<'.$data['title_tag'].' class="fs-35 fw-bold text-uppercase">'. $title.'</'.$data['title_tag'].'>';?>
-    
   </div>
   <?php endif; ?>
 </div>

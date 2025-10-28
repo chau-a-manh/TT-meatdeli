@@ -114,6 +114,9 @@ function meatdeli_get_svg_icon($name)
 		case 'download':
 			$value = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="Download--Streamline-Block-Free" height="16" width="16"><desc>Download Streamline Icon: https://streamlinehq.com</desc><path fill="#000000" d="M11 0H5v4H1l7 7 7 -7h-4V0Z" stroke-width="1"></path><path fill="#000000" d="M16 13v3H0v-3h16Z" stroke-width="1"></path></svg>';
 			break;
+    case 'chevrons-down':
+      $value = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevrons-down"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 7l5 5l5 -5" /><path d="M7 13l5 5l5 -5" /></svg>';
+			break;
   endswitch;
 
   return $value;
