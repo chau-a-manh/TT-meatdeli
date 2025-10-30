@@ -4,9 +4,9 @@
 	padding-right: 10px;
 
 	@media (--xxl) {
-		padding-left: 15px;
-		padding-right: 15px;
-		max-width: 1230px !important;
+		padding-left: 20px;
+		padding-right: 20px;
+		max-width: 1200px !important;
 	}
 }
 
@@ -40,4 +40,13 @@
 	@media (--md) {
 		width: 100%;
 	}
+}
+
+.block-inner {
+	max-width: 1440px;
+	margin: 0 auto;
+}
+
+.object-position-top-center {
+	object-position: top center;
 }

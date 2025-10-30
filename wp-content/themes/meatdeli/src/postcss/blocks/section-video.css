@@ -1,0 +1,11 @@
+.section-video__wrapper {
+	position: absolute;
+	bottom: calc(102 * 100% / 884);
+	width: calc(850 * 100% / 1440);
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+.section-video__title-image {
+	max-width: 40%;
+}

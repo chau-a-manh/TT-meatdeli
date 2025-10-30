@@ -1,45 +1,35 @@
 <?php
 /**
- * Template Name: Intro
+ * Template Name: Page-intro
  * Template Post Type: page
  *
  * @package meatdeli
  * @author codetot
- * @since 1.0.0
+ * @since 1.9.0
  */
 
 get_header();
 
-// Lấy dữ liệu từ ACF (nếu có)
-$section_header = get_field('section_header');
-$section_slider = get_field('section_slider');
+$section_title = get_field('section-title');
+$section_description = get_field('section-description');
+$product_image = get_field('product-image');
 ?>
 
 <div class="layout-intro">
-
   <?php
-  // ----- HEADER -----
-  get_template_part('templates/blocks/section-header', null, [
-    'logo' => $section_header['logo'] ?? '/bitrix/templates/Meatdeli/img/gnlc/logo-mobile.svg',
-    'menu_items' => $section_header['menu_items'] ?? [
-      ['title' => 'Trang Chủ', 'url' => '/'],
-      ['title' => 'Gà Ngon LaChanh', 'url' => '#'],
-      ['title' => 'Góc Ẩm Thực', 'url' => '#gocamthuc'],
-      ['title' => 'Mua Hàng', 'url' => '#muangay1'],
-    ],
+
+  get_template_part('templates/sections/section-title', null, [
+    'title' => $section_title
   ]);
 
-  // ----- SLIDER -----
-  get_template_part('templates/blocks/section-slider', null, [
-    'items' => $section_slider ?: [
-      [
-        'desktop_image' => '//uploads/2025/10/img-page-intro-header.png',
-        'mobile_image' => '/uploads/2025/10/page-intro-logo-mobile.png',
-      ]
-    ],
+  get_template_part('templates/sections/section-description', null, [
+    'description' => $section_description
+  ]);
+
+  get_template_part('templates/sections/section-image', null, [
+    'image' => $product_image
   ]);
   ?>
-
 </div>
 
 <?php get_footer(); ?>

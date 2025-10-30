@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Single Culinary Template
  *
@@ -7,29 +8,40 @@
  * @since 0.0.1
  */
 get_header();
-
 $current_post_id = get_the_ID();
 
 ?>
 <div class="layout layout--single-culinary">
 	<?php
+	$page_culinaries_id = get_field('page_culinaries', 'option');
 
-	get_template_part('templates/blocks/hero-image', null, []);
+	if (!empty($page_culinaries_id)) {
+		$title = get_the_title($page_culinaries_id);
+	} else {
+		$title = __('Culinary corner', 'meatdeli');
+	}
 
+	get_template_part('templates/blocks/hero-image', null, [
+		'class' => 'mb-2 mb-lg-4',
+		'title' => $title,
+		'static_mobile_filename' => 'bg-culinary.png',
+		'static_pc_filename' => 'bg-culinary.png',
+	]);
 	?>
 	<div class="layout__main">
-		<?php
+		<div class="container">
+			<?php
+			get_template_part('templates/core-blocks/image', null, [
+				'class' => 'w-100 ratio ratio-16x9 image--cover layout__image',
+				'image_size' => 'full',
+				'image_id' => get_post_thumbnail_id()
+			]);
 
-		get_template_part('templates/core-blocks/image', null, [
-			'class' => 'ratio ratio-16x9 image--cover layout__image',
-			'image_id' => get_post_thumbnail_id()
-		]);
-
-		get_template_part('templates/blocks/culinary-content', null, [
-			'post_id' => $current_post_id
-		]);
-
-		?>
+			get_template_part('templates/blocks/culinary-content', null, [
+				'post_id' => $current_post_id
+			]);
+			?>
+		</div>
 	</div>
 	<?php
 
@@ -45,35 +57,28 @@ $current_post_id = get_the_ID();
 
 	$related_post_query = new WP_Query($related_post_args);
 
-	if ($related_post_query->have_posts() ) :
+	if ($related_post_query->have_posts()) :
 		get_template_part('templates/blocks/culinary-grid', null, [
+			'class' => 'mt-2 mt-lg-4 pt-lg-4',
+			'column_class' => 'col-12 col-md-4 mb-2 mb-md-0',
+			'title' => __('Related delicious foods', 'meatdeli'),
 			'post_ids' => $related_post_query->posts
 		]);
 
-		$landing_pages_args = array(
-			'post_type' => 'page',
-			'post_status' => 'publish',
-			'fields' => 'ids',
-			'meta_key'  => '_wp_page_template',
-			'meta_value' => 'templates/page-culinary.php'
-		);
+    $page_culinaries_id = get_field('page_culinaries', 'option');
 
-		$landing_pages_query = new WP_Query( $args );
-		$landing_page_id = $landing_pages_query->have_posts() ? $landing_pages_query->posts[0] : null;
-		$landing_page_url = !empty( $landing_page_id ) ? get_permalink($landing_page) : null;
-
-		if ( !empty( $landing_page_url ) ) :
-		?>
-		<div class="mt-2 text-center">
-			<div class="container">
-				<?php get_template_part('templates/core-blocks/button', null, [
-					'button_text' => __('View all', 'meatdeli'),
-					'button_url' => $landing_page_url,
-					'type' => 'primary'
-				]); ?>
+		if (!empty($page_culinaries_id)) : ?>
+			<div class="my-2 mb-lg-4 text-center">
+				<div class="container">
+					<?php get_template_part('templates/core-blocks/button', null, [
+						'class' => 'rounded-2 px',
+						'button_text' => __('View all', 'meatdeli'),
+						'button_url' => get_permalink($page_culinaries_id),
+						'type' => 'primary'
+					]); ?>
+				</div>
 			</div>
-		</div>
-		<?php
+	<?php
 		endif;
 	endif;
 

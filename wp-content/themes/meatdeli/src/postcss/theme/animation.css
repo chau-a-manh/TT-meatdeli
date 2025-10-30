@@ -1,0 +1,25 @@
+.is-animation {
+	transition: 0.4s ease;
+	&.fade-in-bottom {
+		transform: translateY(60px);
+		opacity: 0;
+	}
+
+	&.fade-in-top {
+		transform: translateY(-60px);
+		opacity: 0;
+	}
+
+	&.fade-in-left {
+		transform: translateX(-60px);
+		opacity: 0;
+	}
+	&.fade-in-right {
+		transform: translateX(60px);
+		opacity: 0;
+	}
+	&.faded {
+		transform: translate(0, 0) !important;
+		opacity: 1 !important;
+	}
+}

@@ -18,6 +18,11 @@ include_once get_theme_file_path('inc/helpers/template-tags.php');
 include_once get_theme_file_path('inc/helpers/debug.php');
 include_once get_theme_file_path('inc/helpers/navigation.php');
 include_once get_theme_file_path('inc/helpers/stores.php');
+include_once get_theme_file_path('inc/helpers/document.php');
+include_once get_theme_file_path('inc/helpers/posts.php');
+include_once get_theme_file_path('inc/helpers/rewrite-rule.php');
+include_once get_theme_file_path('inc/helpers/culinary.php');
+
 class Theme_Init
 {
   var $theme_version;
@@ -66,9 +71,7 @@ class Theme_Init
     ?>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
-      rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
     <?php
   }
 

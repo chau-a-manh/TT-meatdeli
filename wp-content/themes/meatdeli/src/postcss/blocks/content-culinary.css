@@ -1,7 +1,0 @@
-.content-culinary__banner {
-	padding-top: 50%;
-
-	& + .content-culinary__main {
-		margin-top: -100px;
-	}
-}
