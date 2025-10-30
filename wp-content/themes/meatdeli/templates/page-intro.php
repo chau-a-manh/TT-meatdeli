@@ -33,8 +33,8 @@ $section_slider = get_field('section_slider');
   get_template_part('templates/blocks/section-slider', null, [
     'items' => $section_slider ?: [
       [
-        'desktop_image' => '/upload/iblock/221/221c575d39a2d96e80142fc8e95b26fd.png',
-        'mobile_image' => '/upload/iblock/9ee/9ee284c14d69c0ea44a7e051698e7d81.png',
+        'desktop_image' => '//uploads/2025/10/img-page-intro-header.png',
+        'mobile_image' => '/uploads/2025/10/page-intro-logo-mobile.png',
       ]
     ],
   ]);
